@@ -514,7 +514,8 @@
     }
 
     /* =====================================================================
-       ACTIVE GAMEPLAY FULL-SCREEN ARCADE COCKPIT (ZERO ARROW BUTTONS!)
+       ACTIVE GAMEPLAY: LEFT HERO PLAYFIELD + RIGHT UNIFIED CARDS SIDEBAR
+       Optimized for Galaxy S26 Ultra (412x915) & Galaxy Tab S8 / S8+ (16:10)
        ===================================================================== */
     #playScreen {
       position: relative;
@@ -524,218 +525,24 @@
       display: none;
       flex-direction: column;
       align-items: center;
-      padding: max(8px, env(safe-area-inset-top, 0px)) 8px max(10px, env(safe-area-inset-bottom, 0px));
-      gap: 7px;
+      justify-content: center;
+      padding: max(8px, env(safe-area-inset-top, 0px)) 10px max(10px, env(safe-area-inset-bottom, 0px));
+      gap: 8px;
     }
     #playScreen.active { display: flex; }
 
-    /* Slim Metallic-Glass Top Cockpit HUD */
-    .play-hud {
-      width: 100%;
-      max-width: 620px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(16, 28, 52, 0.88), rgba(8, 15, 29, 0.92));
-      border: 1.5px solid rgba(125, 211, 252, 0.34);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      flex-shrink: 0;
-    }
-
-    .hud-score-block {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    .hud-mini-lbl {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #7dd3fc;
-    }
-    #hudScore {
-      font-size: clamp(19px, 4.5vw, 24px);
-      font-weight: 900;
-      line-height: 1.05;
-      color: #ffffff;
-      text-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
-    }
-
-    .hud-metrics {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .hud-stat {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 38px;
-    }
-    .hud-stat-val {
-      font-size: 14px;
-      font-weight: 900;
-      color: #fef08a;
-      line-height: 1.15;
-    }
-
-    /* Overdrive Energy Pill inside HUD */
-    .hud-fever {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      width: 78px;
-    }
-    .hud-fever-bar {
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    #feverFill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #06b6d4, #10b981);
-      transition: width 0.2s ease, background 0.3s ease;
-    }
-
-    .hud-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .icon-orb {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(148, 197, 255, 0.38);
-      background: rgba(18, 30, 52, 0.85);
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.1s ease, border-color 0.15s ease;
-    }
-    .icon-orb:active { transform: scale(0.92); }
-    .icon-orb.off { opacity: 0.52; }
-
-    /* Main Stage Container: Playfield + Integrated Side Crystal Rails */
+    /* Unified 2-Column Stage: [Hero Playfield] + [Right Cards Sidebar] */
     .play-stage-wrap {
       flex: 1;
       min-height: 0;
       width: 100%;
-      max-width: 680px;
+      max-width: 960px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(6px, 1.8vw, 14px);
+      gap: clamp(8px, 1.8vw, 18px);
       position: relative;
     }
-
-    /* Side Dock Panels (HOLD on left, NEXT 5 on right — integrated cockpit look!) */
-    .dock-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      height: 100%;
-      max-height: 640px;
-      justify-content: flex-start;
-      flex-shrink: 0;
-    }
-    .dock-col.left { width: clamp(64px, 15vw, 110px); }
-    .dock-col.right { width: clamp(66px, 15.5vw, 114px); }
-
-    .dock-pod {
-      border-radius: 13px;
-      padding: 6px;
-      background: linear-gradient(180deg, rgba(15, 26, 48, 0.86), rgba(8, 14, 26, 0.92));
-      border: 1.5px solid rgba(125, 211, 252, 0.32);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-    .dock-pod.tappable {
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.1s ease, border-color 0.15s ease;
-    }
-    .dock-pod.tappable:active { transform: scale(0.94); border-color: #fde047; }
-
-    .dock-lbl {
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.1em;
-      color: #7dd3fc;
-    }
-    .dock-well {
-      width: 100%;
-      border-radius: 9px;
-      background: rgba(4, 8, 16, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3px;
-    }
-    .dock-well canvas { width: 100% !important; height: auto !important; display: block; }
-
-    .dock-mini-stat {
-      width: 100%;
-      padding: 7px 6px;
-      border-radius: 11px;
-      background: rgba(10, 18, 34, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      text-align: center;
-    }
-    .dock-mini-stat .k { font-size: 9.5px; font-weight: 800; color: #94a3b8; }
-    .dock-mini-stat .v { font-size: 12.5px; font-weight: 900; color: #f8fafc; margin-top: 1px; }
-
-    /* Floating Tactile Arcade Orbs in Dock Bottoms (Just like 1945's BOMB orb! NO D-PAD!) */
-    .dock-spacer { flex: 1; }
-
-    .arcade-orb-btn {
-      width: clamp(56px, 13.5vw, 76px);
-      height: clamp(56px, 13.5vw, 76px);
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.36);
-      color: #ffffff;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-      align-self: center;
-      touch-action: manipulation;
-      transition: transform 0.08s ease, filter 0.12s ease;
-    }
-    .arcade-orb-btn:active { transform: scale(0.9); filter: brightness(1.15); }
-    .arcade-orb-btn.drop-orb {
-      background: radial-gradient(circle at 32% 28%, #38bdf8, #0284c7 62%, #0c4a6e 100%);
-      border-color: #7dd3fc;
-      box-shadow: 0 8px 22px rgba(6, 182, 212, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.4);
-      font-size: 11.5px;
-    }
-    .arcade-orb-btn.drop-orb .orb-ico { font-size: 20px; line-height: 1; }
-    .arcade-orb-btn.rot-orb {
-      background: radial-gradient(circle at 32% 28%, #f59e0b, #b45309 68%, #78350f 100%);
-      border-color: #fde68a;
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.35);
-      font-size: 10.5px;
-    }
-    .arcade-orb-btn.rot-orb .orb-ico { font-size: 20px; line-height: 1; }
 
     /* Hero Illuminated Playfield Cabinet Frame */
     .board-frame {
@@ -743,9 +550,9 @@
       flex-shrink: 0;
       border-radius: 16px;
       padding: 6px;
-      background: linear-gradient(155deg, rgba(125, 211, 252, 0.38), rgba(15, 23, 42, 0.92) 42%, rgba(251, 191, 36, 0.32));
+      background: linear-gradient(155deg, rgba(125, 211, 252, 0.42), rgba(15, 23, 42, 0.94) 45%, rgba(251, 191, 36, 0.36));
       box-shadow:
-        0 20px 56px rgba(0, 0, 0, 0.8),
+        0 20px 56px rgba(0, 0, 0, 0.82),
         0 0 28px var(--accent-glow),
         inset 0 1px 0 rgba(255, 255, 255, 0.25);
       display: flex;
@@ -762,7 +569,255 @@
       cursor: pointer;
     }
 
-    /* Gesture Hint Ribbon at bottom of gameplay screen (fades gently) */
+    /* RIGHT SIDEBAR: ALL CARDS STACKED CLEANLY ON THE RIGHT */
+    .right-sidebar {
+      width: clamp(188px, 26vw, 240px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 0;
+    }
+
+    /* Top Utility Controls inside Right Sidebar */
+    .util-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-orb {
+      height: 36px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(148, 197, 255, 0.36);
+      background: linear-gradient(180deg, rgba(20, 34, 60, 0.9), rgba(10, 18, 34, 0.94));
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .icon-orb:active { transform: scale(0.93); }
+    .icon-orb.off { opacity: 0.48; }
+
+    /* Unified Cockpit Card Style */
+    .side-card {
+      border-radius: 14px;
+      padding: 9px 10px;
+      background: linear-gradient(180deg, rgba(16, 28, 52, 0.88), rgba(8, 14, 28, 0.94));
+      border: 1.5px solid rgba(125, 211, 252, 0.32);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .side-card.tappable {
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .side-card.tappable:active { transform: scale(0.96); border-color: #fde047; }
+
+    .card-hdr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .dock-lbl {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #7dd3fc;
+    }
+    .tap-chip {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(125, 211, 252, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      color: #bae6fd;
+    }
+
+    /* Score & Telemetry Card */
+    .score-card { gap: 6px; }
+    .sc-val {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
+      letter-spacing: -0.4px;
+    }
+    .sc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sc-cell {
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: rgba(4, 9, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .sc-cell .k { font-size: 9px; font-weight: 800; color: #94a3b8; letter-spacing: 0.06em; }
+    .sc-cell .v { font-size: 13px; font-weight: 900; color: #f8fafc; line-height: 1.2; }
+
+    .sc-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+    .sc-sub-row strong { color: #fde047; }
+
+    .fever-box { display: flex; flex-direction: column; gap: 3px; }
+    .fever-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+    .hud-fever-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    #feverFill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06b6d4, #10b981);
+      transition: width 0.2s ease, background 0.3s ease;
+    }
+
+    /* HOLD & NEXT Crystal Wells */
+    .dock-well {
+      width: 100%;
+      border-radius: 10px;
+      background: rgba(4, 8, 16, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+    .hold-well canvas { width: 100% !important; max-width: 120px; height: auto !important; display: block; }
+
+    .next-card {
+      flex: 1;
+      min-height: 110px;
+      overflow: hidden;
+    }
+    .next-well {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .next-well canvas {
+      max-height: 100%;
+      max-width: 100%;
+      width: auto !important;
+      height: auto !important;
+      display: block;
+    }
+
+    /* Tablet / Desktop Twin Arcade Action Orbs at Bottom of Right Sidebar */
+    .sidebar-orbs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .arcade-orb-btn {
+      height: 62px;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.36);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 11.5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .arcade-orb-btn:active { transform: scale(0.92); filter: brightness(1.15); }
+    .arcade-orb-btn .orb-ico { font-size: 20px; line-height: 1; }
+    .arcade-orb-btn.drop-orb {
+      background: linear-gradient(145deg, #38bdf8, #0284c7 62%, #0c4a6e 100%);
+      border-color: #7dd3fc;
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.35);
+    }
+    .arcade-orb-btn.rot-orb {
+      background: linear-gradient(145deg, #f59e0b, #b45309 68%, #78350f 100%);
+      border-color: #fde68a;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.38), inset 0 2px 2px rgba(255, 255, 255, 0.32);
+    }
+
+    /* Galaxy S26 Ultra (Tall Phone) Ergonomic Bottom Thumb Deck (NO Arrow Keys!) */
+    .mobile-thumb-deck {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      grid-template-columns: 0.9fr 1fr 1.25fr;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .thumb-pill {
+      height: 54px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .thumb-pill:active { transform: scale(0.94); filter: brightness(1.15); }
+    .thumb-pill.hold-pill {
+      background: linear-gradient(145deg, #334155, #1e293b);
+      border-color: rgba(148, 197, 255, 0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+    .thumb-pill.rot-pill {
+      background: linear-gradient(145deg, #f59e0b, #b45309);
+      border-color: #fde68a;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.38);
+    }
+    .thumb-pill.drop-pill {
+      background: linear-gradient(145deg, #38bdf8, #0284c7);
+      border-color: #7dd3fc;
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.48);
+    }
+
+    /* Gesture Hint Ribbon at bottom of gameplay screen */
     #gestureHintBar {
       font-size: 11px;
       font-weight: 700;
@@ -929,14 +984,57 @@
     #btnBackYes { background: linear-gradient(135deg, #dc2626, #991b1b); border-color: #fca5a5; }
     #btnBackNo  { background: linear-gradient(135deg, #0284c7, #0369a1); border-color: #7dd3fc; }
 
-    /* Compact narrow phones (< 400px) */
-    @media (max-width: 420px) {
-      .hud-fever { display: none; }
-      .dock-col.left { width: 58px; }
-      .dock-col.right { width: 60px; }
-      .board-frame { max-width: calc(100vw - 134px); }
+    /* Galaxy S26 Ultra & Tall Smartphone Portrait (<= 520px, e.g. 412x915) */
+    @media (max-width: 520px) {
+      #playScreen {
+        padding: max(8px, env(safe-area-inset-top, 0px)) 6px max(10px, env(safe-area-inset-bottom, 0px));
+        gap: 8px;
+      }
+      .play-stage-wrap { gap: 7px; }
+      .right-sidebar { width: 106px; gap: 6px; }
+      .util-strip { gap: 4px; }
+      .icon-orb { height: 30px; border-radius: 9px; }
+      .side-card { padding: 6px 7px; border-radius: 11px; gap: 4px; }
+      .dock-lbl { font-size: 9.5px; }
+      .tap-chip { display: none; }
+      .sc-val { font-size: 17px; }
+      .sc-grid { gap: 3px; padding-top: 4px; }
+      .sc-cell { padding: 3px 4px; border-radius: 6px; }
+      .sc-cell .k { font-size: 8px; }
+      .sc-cell .v { font-size: 11px; }
+      .sc-sub-row { font-size: 9px; }
+      .fever-top { font-size: 8.5px; }
+      .hud-fever-bar { height: 5px; }
+      .dock-well { padding: 2px; border-radius: 7px; }
+      .sidebar-orbs { display: none; }
+      .mobile-thumb-deck { display: grid; }
+      #gestureHintBar { font-size: 10px; padding: 3px 9px; }
       .gesture-strip { gap: 4px; }
       .g-name { font-size: 9.5px; }
+    }
+
+    /* Galaxy Tab S8 / S8+ Portrait (800x1280 / 876x1400) */
+    @media (min-width: 680px) and (min-height: 1000px) {
+      #playScreen { padding: max(14px, env(safe-area-inset-top, 0px)) 16px max(14px, env(safe-area-inset-bottom, 0px)); gap: 10px; }
+      .right-sidebar { width: 226px; gap: 11px; }
+      .icon-orb { height: 42px; }
+      .side-card { padding: 12px 13px; gap: 8px; border-radius: 16px; }
+      .sc-val { font-size: 32px; }
+      .sc-cell .k { font-size: 10px; }
+      .sc-cell .v { font-size: 15px; }
+      .sc-sub-row { font-size: 11.5px; }
+      .arcade-orb-btn { height: 74px; border-radius: 18px; font-size: 13px; }
+      .arcade-orb-btn .orb-ico { font-size: 24px; }
+      #gestureHintBar { font-size: 12.5px; padding: 6px 16px; }
+    }
+
+    /* Galaxy Tab S8 / S8+ Landscape & Desktop (1280x800 / 1400x876) */
+    @media (min-width: 960px) and (max-height: 920px) {
+      .right-sidebar { width: 232px; gap: 7px; }
+      .icon-orb { height: 34px; }
+      .side-card { padding: 8px 10px; gap: 5px; }
+      .sc-val { font-size: 24px; }
+      .arcade-orb-btn { height: 58px; }
     }
   </style>
 </head>
@@ -970,7 +1068,7 @@
       <!-- Top Floating Corner Pills -->
       <div class="title-top-bar">
         <div class="corner-stack">
-          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.1.0</button>
+          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.2.0</button>
           <button id="btnAudioTitle" class="arcade-pill" title="효과음 / 비트 설정">🔊 SFX · 🎵 OFF</button>
         </div>
 
@@ -998,7 +1096,7 @@
           <h1 class="logo-top">TETRIS</h1>
           <div class="logo-bottom">
             <span class="logo-prism">PRISM</span>
-            <span id="titleVerTag" class="logo-ver-tag">v1.1.0</span>
+            <span id="titleVerTag" class="logo-ver-tag">v1.2.0</span>
           </div>
           <p class="logo-tagline">터치 제스처 · 3D 주얼 이펙트 · SRS T-Spin · 신스 사운드</p>
         </div>
@@ -1061,98 +1159,22 @@
       </div>
 
       <div class="title-foot">
-        모바일·태블릿 터치 제스처 최적화 · PC 키보드(←→↑↓ Space C) 동시 지원 · 현재 버전 v1.1.0
+        모바일·태블릿 터치 제스처 최적화 · PC 키보드(←→↑↓ Space C) 동시 지원 · 현재 버전 v1.2.0
       </div>
     </section>
 
     <!-- ===================================================================
-         SCREEN 2: FULL-SCREEN MOBILE & TABLET ARCADE PLAYFIELD
+         SCREEN 2: LEFT HERO PLAYFIELD + RIGHT UNIFIED CARDS SIDEBAR
          =================================================================== -->
     <section id="playScreen">
-      <!-- Sleek Top Cockpit HUD -->
-      <header class="play-hud">
-        <div class="hud-score-block">
-          <span class="hud-mini-lbl">SCORE</span>
-          <span id="hudScore" class="tabular-nums">0</span>
-        </div>
-
-        <div class="hud-metrics">
-          <div class="hud-stat">
-            <span class="hud-mini-lbl">LV</span>
-            <span id="hudLevel" class="hud-stat-val tabular-nums">1</span>
-          </div>
-          <div class="hud-stat">
-            <span id="hudLinesLbl" class="hud-mini-lbl">LINES</span>
-            <span id="hudLines" class="hud-stat-val tabular-nums">0</span>
-          </div>
-          <div class="hud-stat">
-            <span id="hudTimeLbl" class="hud-mini-lbl">TIME</span>
-            <span id="hudTime" class="hud-stat-val tabular-nums" style="color:#a5f3fc;font-size:12.5px;">00:00</span>
-          </div>
-          <div class="hud-fever">
-            <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:#94a3b8;">
-              <span>FEVER</span><span id="feverPct" class="tabular-nums" style="color:#67e8f9;">0%</span>
-            </div>
-            <div class="hud-fever-bar"><div id="feverFill"></div></div>
-          </div>
-        </div>
-
-        <div class="hud-actions">
-          <button id="btnSfxPlay" class="icon-orb" title="효과음 켜기/끄기" aria-label="효과음">
-            <svg id="icoSfxOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-            <svg id="icoSfxOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-          </button>
-          <button id="btnBgmPlay" class="icon-orb off" title="신스 비트 켜기/끄기" aria-label="비트">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-          </button>
-          <button id="btnPausePlay" class="icon-orb" title="일시정지 (P)" aria-label="일시정지">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-          </button>
-        </div>
-      </header>
-
-      <!-- Main Stage: Left Dock (HOLD + Rotate Orb) | Center Playfield | Right Dock (NEXT + Hard Drop Orb) -->
       <div class="play-stage-wrap">
-        <!-- LEFT DOCK -->
-        <aside class="dock-col left">
-          <div id="holdDockBtn" class="dock-pod tappable" title="터치하여 블록 홀드 (C)">
-            <span class="dock-lbl">HOLD</span>
-            <div class="dock-well">
-              <canvas id="holdCanvas" width="92" height="68"></canvas>
-            </div>
-          </div>
-
-          <div class="dock-mini-stat">
-            <div class="k">BEST</div>
-            <div id="dockBest" class="v tabular-nums">0</div>
-          </div>
-
-          <div class="dock-mini-stat">
-            <div class="k">MAX COMBO</div>
-            <div id="dockCombo" class="v tabular-nums" style="color:#fde047;">0x</div>
-          </div>
-
-          <div class="dock-mini-stat">
-            <div class="k">SPEED</div>
-            <div id="dockPps" class="v tabular-nums" style="color:#67e8f9;">0.0/s</div>
-          </div>
-
-          <div class="dock-spacer"></div>
-
-          <!-- Left-Thumb Tactile Arcade Rotate Orb (Optional alongside tap) -->
-          <button id="orbRotate" class="arcade-orb-btn rot-orb" title="회전 (화면 탭과 동일)">
-            <span class="orb-ico">↻</span>
-            <span>ROT</span>
-          </button>
-        </aside>
-
-        <!-- CENTER ILLUMINATED PLAYFIELD (100% DIRECT TOUCH GESTURES) -->
+        <!-- LEFT: HERO ILLUMINATED PLAYFIELD (100% DIRECT TOUCH GESTURES) -->
         <div id="boardFrame" class="board-frame">
           <canvas id="gameCanvas" width="320" height="640"></canvas>
 
           <!-- Pause / GameOver Modal inside Playfield -->
           <div id="stageModal">
-            <div id="smBadge" class="sm-badge">PAUSED · v1.1.0</div>
+            <div id="smBadge" class="sm-badge">PAUSED · v1.2.0</div>
             <h2 id="smTitle" class="sm-title">일시정지</h2>
             <p id="smSub" class="sm-sub">준비되면 계속해서 블록을 쌓아보세요.</p>
             <div id="smSummary" class="sm-grid hidden">
@@ -1169,23 +1191,85 @@
           </div>
         </div>
 
-        <!-- RIGHT DOCK -->
-        <aside class="dock-col right">
-          <div class="dock-pod">
-            <span class="dock-lbl">NEXT</span>
-            <div class="dock-well">
-              <canvas id="nextCanvas" width="92" height="260"></canvas>
+        <!-- RIGHT SIDEBAR: UTILITY + SCORE + HOLD + NEXT + ACTION ORBS -->
+        <aside id="rightSidebar" class="right-sidebar">
+          <!-- 1. Compact Utility Controls -->
+          <div class="util-strip">
+            <button id="btnSfxPlay" class="icon-orb" title="효과음 켜기/끄기" aria-label="효과음">
+              <svg id="icoSfxOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg id="icoSfxOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button id="btnBgmPlay" class="icon-orb off" title="신스 비트 켜기/끄기" aria-label="비트">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </button>
+            <button id="btnPausePlay" class="icon-orb" title="일시정지 (P)" aria-label="일시정지">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+          </div>
+
+          <!-- 2. SCORE & LIVE TELEMETRY CARD -->
+          <div class="side-card score-card">
+            <div class="card-hdr-row">
+              <span class="dock-lbl">SCORE</span>
+              <span id="dockPps" class="tap-chip tabular-nums">0.0/s</span>
+            </div>
+            <div id="hudScore" class="sc-val tabular-nums">0</div>
+            <div class="sc-grid">
+              <div class="sc-cell"><span class="k">LV</span><span id="hudLevel" class="v tabular-nums" style="color:#fde047;">1</span></div>
+              <div class="sc-cell"><span id="hudLinesLbl" class="k">LINES</span><span id="hudLines" class="v tabular-nums">0</span></div>
+              <div class="sc-cell"><span id="hudTimeLbl" class="k">TIME</span><span id="hudTime" class="v tabular-nums" style="color:#a5f3fc;">00:00</span></div>
+              <div class="sc-cell"><span class="k">BEST</span><span id="dockBest" class="v tabular-nums" style="color:#fde047;">0</span></div>
+            </div>
+            <div class="sc-sub-row">
+              <span>COMBO <strong id="dockCombo" class="tabular-nums">0x</strong></span>
+              <span id="feverPct" class="tabular-nums" style="color:#67e8f9;">FEVER 0%</span>
+            </div>
+            <div class="fever-box">
+              <div class="hud-fever-bar"><div id="feverFill"></div></div>
             </div>
           </div>
 
-          <div class="dock-spacer"></div>
+          <!-- 3. HOLD CARD (Tap to Hold!) -->
+          <div id="holdDockBtn" class="side-card tappable" title="터치하여 블록 홀드 (C)">
+            <div class="card-hdr-row">
+              <span class="dock-lbl">HOLD</span>
+              <span class="tap-chip">TAP</span>
+            </div>
+            <div class="dock-well hold-well">
+              <canvas id="holdCanvas" width="120" height="62"></canvas>
+            </div>
+          </div>
 
-          <!-- Right-Thumb Tactile Arcade Hard Drop Orb (like 1945's BOMB orb, alongside Flick Down!) -->
-          <button id="orbDrop" class="arcade-orb-btn drop-orb" title="하드 드롭 (아래로 빠르게 휙 내리기와 동일)">
-            <span class="orb-ico">⤓</span>
-            <span>DROP</span>
-          </button>
+          <!-- 4. NEXT QUEUE CARD (4-5 Pieces) -->
+          <div class="side-card next-card">
+            <div class="card-hdr-row">
+              <span class="dock-lbl">NEXT</span>
+              <span class="tap-chip">7-BAG</span>
+            </div>
+            <div class="dock-well next-well">
+              <canvas id="nextCanvas" width="120" height="270"></canvas>
+            </div>
+          </div>
+
+          <!-- 5. TABLET & DESKTOP TWIN ACTION ORBS (Docked right at bottom of right sidebar) -->
+          <div class="sidebar-orbs">
+            <button id="orbRotate" class="arcade-orb-btn rot-orb" title="회전 (화면 탭과 동일)">
+              <span class="orb-ico">↻</span>
+              <span>ROT</span>
+            </button>
+            <button id="orbDrop" class="arcade-orb-btn drop-orb" title="하드 드롭 (아래로 휙 내리기와 동일)">
+              <span class="orb-ico">⤓</span>
+              <span>DROP</span>
+            </button>
+          </div>
         </aside>
+      </div>
+
+      <!-- GALAXY S26 ULTRA (TALL PHONE) ERGONOMIC BOTTOM THUMB DECK (ZERO ARROW KEYS!) -->
+      <div class="mobile-thumb-deck">
+        <button id="mobOrbHold" class="thumb-pill hold-pill"><span>⇄</span><span>HOLD</span></button>
+        <button id="mobOrbRotate" class="thumb-pill rot-pill"><span>↻</span><span>회전</span></button>
+        <button id="mobOrbDrop" class="thumb-pill drop-pill"><span>⤓</span><span>하드드롭</span></button>
       </div>
 
       <!-- Unobtrusive Touch Gesture Guide Ribbon -->
@@ -1201,7 +1285,7 @@
       <h2 id="pwaModalTitle">📲 TETRIS PRISM 앱 &amp; 업데이트</h2>
       <div class="pwa-card">
         <div class="pwa-meta">
-          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.1.0</span>
+          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.2.0</span>
           <span class="pwa-badge" id="pwaModeBadge">🌐 브라우저 모드</span>
         </div>
         <button class="pwa-act primary" id="btnPwaInstall">📲 홈 화면에 앱 설치</button>
@@ -1251,7 +1335,7 @@
     // =========================================================================
     // 0. APP VERSION & OTA REAL-TIME AUTO-UPDATE ENGINE (1945 호환)
     // =========================================================================
-    const APP_VERSION = '1.1.0';
+    const APP_VERSION = '1.2.0';
 
     let deferredInstallPrompt = null;
     let detectedNewVersion = null;
@@ -2354,8 +2438,8 @@
         this.nextCtx = this.nextCanvas.getContext('2d');
 
         this.setupHiDPI(this.canvas, COLS * CELL, VISIBLE_ROWS * CELL);
-        this.setupHiDPI(this.holdCanvas, 92, 68);
-        this.setupHiDPI(this.nextCanvas, 92, 260);
+        this.setupHiDPI(this.holdCanvas, 120, 62);
+        this.setupHiDPI(this.nextCanvas, 120, 270);
 
         this.mode = 'marathon';
         this.theme = this.loadTheme();
@@ -2432,29 +2516,31 @@
       fitBoardSize() {
         const stage = document.querySelector('.play-stage-wrap');
         const frame = document.getElementById('boardFrame');
-        const docks = document.querySelectorAll('.dock-col');
-        if (!stage || !frame) return;
+        const sidebar = document.getElementById('rightSidebar');
+        if (!stage || !frame || !sidebar) return;
 
-        // Measure available space inside play-stage-wrap (fallback to viewport if hidden)
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const isPhone = vw <= 520;
         const stageRect = stage.getBoundingClientRect();
-        const availH = (stageRect.height > 80 ? stageRect.height : (window.innerHeight - 108)) - 4;
-        const leftDock = document.querySelector('.dock-col.left');
-        const rightDock = document.querySelector('.dock-col.right');
-        const dockW = ((leftDock ? leftDock.getBoundingClientRect().width : 0) || 64)
-                    + ((rightDock ? rightDock.getBoundingClientRect().width : 0) || 66)
-                    + 26;
-        const stageW = stageRect.width > 120 ? stageRect.width : Math.min(window.innerWidth - 16, 680);
-        const availW = Math.max(160, stageW - dockW);
+        const availH = (stageRect.height > 120 ? stageRect.height : (vh - (isPhone ? 104 : 50))) - 2;
+        const sideW = sidebar.getBoundingClientRect().width || (isPhone ? 106 : 220);
+        const gap = isPhone ? 7 : 16;
+        const stageW = stageRect.width > 160 ? stageRect.width : Math.min(vw - 16, 960);
+        const availW = Math.max(170, stageW - sideW - gap);
 
         // Exact 1:2 inner canvas ratio (plus 12px for 6px*2 bezel padding)
-        const maxInnerH = Math.min(availH - 12, 780);
+        // Allow generous height on Galaxy Tab S8 / S8+ Portrait (up to 1140px)
+        const maxCapH = vh >= 1000 ? 1140 : 820;
+        const maxInnerH = Math.min(availH - 12, maxCapH);
         const maxInnerW = availW - 12;
         const innerW = Math.floor(Math.min(maxInnerW, maxInnerH / 2));
         const innerH = innerW * 2;
 
+        const totalH = innerH + 12;
         frame.style.width = `${innerW + 12}px`;
-        frame.style.height = `${innerH + 12}px`;
-        docks.forEach(d => { d.style.maxHeight = `${innerH + 12}px`; });
+        frame.style.height = `${totalH}px`;
+        sidebar.style.height = `${totalH}px`;
       }
 
       setupHiDPI(canvas, w, h) {
@@ -3218,20 +3304,20 @@
       }
 
       renderSideCanvases() {
-        this.holdCtx.clearRect(0, 0, 92, 68);
-        if (this.holdType) drawMiniPiece(this.holdCtx, this.holdType, 46, 34, 18, this.holdLocked);
+        this.holdCtx.clearRect(0, 0, 120, 62);
+        if (this.holdType) drawMiniPiece(this.holdCtx, this.holdType, 60, 31, 18, this.holdLocked);
 
-        this.nextCtx.clearRect(0, 0, 92, 260);
+        this.nextCtx.clearRect(0, 0, 120, 270);
         for (let i = 0; i < 5 && i < this.queue.length; i++) {
           const isFirst = i === 0;
-          const yc = isFirst ? 28 : 28 + 52 + (i - 1) * 48;
-          const sz = isFirst ? 17.5 : 14;
+          const yc = isFirst ? 30 : 30 + 55 + (i - 1) * 49;
+          const sz = isFirst ? 19 : 14.5;
           if (isFirst) {
-            this.nextCtx.fillStyle = 'rgba(255,255,255,0.06)';
-            roundRect(this.nextCtx, 4, 4, 84, 48, 8);
+            this.nextCtx.fillStyle = 'rgba(255,255,255,0.065)';
+            roundRect(this.nextCtx, 6, 4, 108, 52, 9);
             this.nextCtx.fill();
           }
-          drawMiniPiece(this.nextCtx, this.queue[i], 46, yc, sz, false);
+          drawMiniPiece(this.nextCtx, this.queue[i], 60, yc, sz, false);
         }
       }
 
@@ -3269,7 +3355,7 @@
         const pps = this.elapsedMs > 500 ? (this.piecesPlaced / (this.elapsedMs / 1000)) : 0;
         document.getElementById('dockPps').textContent = `${pps.toFixed(1)}/s`;
         const fv = Math.round(this.fever);
-        document.getElementById('feverPct').textContent = `${fv}%`;
+        document.getElementById('feverPct').textContent = `FEVER ${fv}%`;
         const fill = document.getElementById('feverFill');
         fill.style.width = `${fv}%`;
         if (fv >= 70) fill.style.background = 'linear-gradient(90deg, #f97316, #ef4444)';
@@ -3349,10 +3435,13 @@
           else this.sound.stopBgm();
         });
 
-        // Tactile Side Orbs & Hold Dock Tap
+        // Tactile Right Sidebar Orbs, Hold Card Tap, & Galaxy S26 Ultra Bottom Thumb Deck
         document.getElementById('holdDockBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); this.holdPiece(); });
         document.getElementById('orbRotate').addEventListener('pointerdown', (e) => { e.preventDefault(); this.rotate(1); });
         document.getElementById('orbDrop').addEventListener('pointerdown', (e) => { e.preventDefault(); this.hardDrop(); });
+        document.getElementById('mobOrbHold').addEventListener('pointerdown', (e) => { e.preventDefault(); this.holdPiece(); });
+        document.getElementById('mobOrbRotate').addEventListener('pointerdown', (e) => { e.preventDefault(); this.rotate(1); });
+        document.getElementById('mobOrbDrop').addEventListener('pointerdown', (e) => { e.preventDefault(); this.hardDrop(); });
 
         // Fullscreen
         document.getElementById('fsBtnTitle').addEventListener('click', () => this.toggleFullscreen());
