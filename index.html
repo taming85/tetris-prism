@@ -881,22 +881,30 @@
     .next-well canvas { max-height: 100%; max-width: 100%; width: auto !important; height: auto !important; display: block; }
 
     /* =====================================================================
-       BOTTOM CENTERED STADIUM / PILL MECHANICAL HARD DROP BUTTON
-       True Pill Geometry (straight top/bottom + circular left/right caps)
-       Tactile 3D Keycap Slam + Touch-Origin Ripple + Burst Sparks ("탁탁탁")
+       BOTTOM BOARD-ALIGNED STADIUM / PILL CONTROLS (ROTATE : HARD DROP ≈ 2.5 : 7)
+       Aligned strictly beneath #boardFrame (falling-blocks playfield) ONLY!
+       True Pill Geometry + 3D Keycap Slam + Touch Ripple + Sparks ("탁탁탁")
        ===================================================================== */
     .bottom-action-deck {
       width: 100%;
       max-width: 980px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       flex-shrink: 0;
       padding-bottom: 6px; /* room for 3D mechanical keycap base */
     }
+    .deck-board-slot {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 2.5fr 7fr;
+      gap: 8px;
+      align-items: stretch;
+    }
     .mech-pad {
       position: relative;
-      width: clamp(236px, 68%, 340px);
+      width: 100%;
+      min-width: 0;
       height: 66px;
       border-radius: 999px;
       border: 2px solid #bae6fd;
@@ -906,7 +914,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
@@ -919,12 +927,12 @@
       content: '';
       position: absolute;
       top: 4px;
-      left: 26px;
-      right: 26px;
+      left: 20px;
+      right: 20px;
       height: 3.5px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(103, 232, 249, 0.15), #e0f2fe 30%, #ffffff 50%, #e0f2fe 70%, rgba(103, 232, 249, 0.15));
-      box-shadow: 0 0 12px rgba(103, 232, 249, 0.95);
+      background: linear-gradient(90deg, transparent, var(--pad-led, #e0f2fe) 30%, #ffffff 50%, var(--pad-led, #e0f2fe) 70%, transparent);
+      box-shadow: 0 0 12px var(--pad-glow, rgba(103, 232, 249, 0.95));
       opacity: 0.92;
       pointer-events: none;
     }
@@ -933,17 +941,27 @@
       content: '';
       position: absolute;
       top: 3px;
-      left: 14px;
-      right: 14px;
+      left: 12px;
+      right: 12px;
       height: 40%;
       border-radius: 999px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0));
       pointer-events: none;
     }
 
+    .mech-pad.mech-rot {
+      --pad-led: #fef08a;
+      --pad-glow: rgba(251, 191, 36, 0.85);
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 48%, #92400e 100%);
+      border-color: #fde68a;
+      box-shadow:
+        0 6px 0 #5c2606,
+        0 10px 22px rgba(245, 158, 11, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
     .mech-pad.mech-drop {
-      --pad-led: #67e8f9;
-      --pad-glow: rgba(34, 211, 238, 0.78);
+      --pad-led: #e0f2fe;
+      --pad-glow: rgba(34, 211, 238, 0.85);
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 48%, #075985 100%);
       border-color: #bae6fd;
       box-shadow:
@@ -958,6 +976,13 @@
       transform: translateY(5px) scale(0.985);
       filter: brightness(1.28) saturate(1.18);
       border-color: #ffffff;
+    }
+    .mech-pad.mech-rot:active,
+    .mech-pad.mech-rot.pressed {
+      box-shadow:
+        0 1px 0 #5c2606,
+        0 0 28px rgba(253, 224, 71, 0.9),
+        inset 0 0 18px rgba(255, 255, 255, 0.44);
     }
     .mech-pad.mech-drop:active,
     .mech-pad.mech-drop.pressed {
@@ -979,7 +1004,7 @@
     .pad-ico {
       position: relative;
       z-index: 2;
-      font-size: 27px;
+      font-size: 26px;
       line-height: 1;
       font-weight: 900;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
@@ -993,16 +1018,18 @@
       line-height: 1.1;
     }
     .pad-main {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+      white-space: nowrap;
     }
     .pad-sub {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
     }
 
     /* Dynamic Tactile Impact FX Layer inside Rectangular Pads */
@@ -1247,25 +1274,34 @@
       .hud-gauge-bar { height: 5px; }
       .dock-well { padding: 2px; border-radius: 6px; }
       .bottom-action-deck { padding-bottom: 6px; }
-      .mech-pad { width: clamp(232px, 68%, 290px); height: 64px; border-radius: 999px; gap: 10px; }
-      .pad-ico { font-size: 26px; }
-      .pad-main { font-size: 16.5px; }
+      .deck-board-slot { gap: 7px; }
+      .mech-pad { height: 64px; border-radius: 999px; gap: 9px; }
+      .mech-pad.mech-rot { flex-direction: column; gap: 1px; }
+      .mech-pad.mech-rot .pad-ico { font-size: 23px; }
+      .mech-pad.mech-rot .pad-main { font-size: 11px; letter-spacing: 0.02em; }
+      .mech-pad.mech-rot .pad-sub { display: none; }
+      .pad-ico { font-size: 25px; }
+      .pad-main { font-size: 16px; }
       .pad-sub { font-size: 8.5px; }
     }
 
     @media (max-width: 520px) and (min-height: 820px) {
       .play-marquee-bar { height: 44px; }
-      .mech-pad { width: clamp(244px, 70%, 296px); height: 70px; }
-      .pad-ico { font-size: 28px; }
-      .pad-main { font-size: 17.5px; }
+      .mech-pad { height: 70px; }
+      .mech-pad.mech-rot .pad-ico { font-size: 25px; }
+      .mech-pad.mech-rot .pad-main { font-size: 11.5px; }
+      .pad-ico { font-size: 27px; }
+      .pad-main { font-size: 17px; }
     }
 
     @media (max-width: 520px) and (max-height: 790px) {
       #playScreen { gap: 6px; padding-bottom: max(5px, env(safe-area-inset-bottom, 0px)); }
       .play-marquee-bar { height: 36px; }
       .mech-pad { height: 58px; }
-      .pad-ico { font-size: 23px; }
-      .pad-main { font-size: 15px; }
+      .mech-pad.mech-rot .pad-ico { font-size: 21px; }
+      .mech-pad.mech-rot .pad-main { font-size: 10.5px; }
+      .pad-ico { font-size: 22px; }
+      .pad-main { font-size: 14.5px; }
     }
 
     /* Galaxy Tab S8 / S8+ Portrait (800x1280 / 876x1400) */
@@ -1291,7 +1327,11 @@
       .sc-cell .k { font-size: 9.5px; }
       .sc-cell .v { font-size: 14px; }
       .bottom-action-deck { padding-bottom: 7px; }
-      .mech-pad { width: clamp(310px, 56%, 400px); height: 74px; border-radius: 999px; gap: 14px; }
+      .deck-board-slot { gap: 10px; }
+      .mech-pad { height: 74px; border-radius: 999px; gap: 12px; }
+      .mech-pad.mech-rot { gap: 8px; }
+      .mech-pad.mech-rot .pad-ico { font-size: 26px; }
+      .mech-pad.mech-rot .pad-main { font-size: 16px; }
       .pad-ico { font-size: 31px; }
       .pad-main { font-size: 19.5px; }
       .pad-sub { font-size: 10.5px; }
@@ -1312,8 +1352,13 @@
       .side-card { padding: 7px 9px; gap: 4px; }
       .sc-val { font-size: 23px; }
       .bottom-action-deck { padding-bottom: 5px; }
-      .mech-pad { width: clamp(248px, 64%, 330px); height: 56px; border-radius: 999px; gap: 10px; }
-      .pad-ico { font-size: 23px; }
+      .deck-board-slot { gap: 8px; }
+      .mech-pad { height: 56px; border-radius: 999px; gap: 8px; }
+      .mech-pad.mech-rot { flex-direction: column; gap: 0px; }
+      .mech-pad.mech-rot .pad-ico { font-size: 20px; }
+      .mech-pad.mech-rot .pad-main { font-size: 10.5px; }
+      .mech-pad.mech-rot .pad-sub { display: none; }
+      .pad-ico { font-size: 22px; }
       .pad-main { font-size: 15px; }
       .pad-sub { font-size: 8.5px; }
     }
@@ -1346,7 +1391,7 @@
     <section id="titleScreen">
       <div class="title-top-bar">
         <div class="corner-stack">
-          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.5.0</button>
+          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.6.0</button>
           <button id="btnAudioTitle" class="arcade-pill" title="효과음 / 비트 설정">🔊 SFX · 🎵 OFF</button>
         </div>
 
@@ -1373,7 +1418,7 @@
           <h1 class="logo-top">TETRIS</h1>
           <div class="logo-bottom">
             <span class="logo-prism">PRISM</span>
-            <span id="titleVerTag" class="logo-ver-tag">v1.5.0</span>
+            <span id="titleVerTag" class="logo-ver-tag">v1.6.0</span>
           </div>
         </div>
 
@@ -1498,7 +1543,7 @@
       </div>
 
       <div class="title-foot">
-        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v1.5.0
+        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v1.6.0
       </div>
     </section>
 
@@ -1526,7 +1571,7 @@
         </div>
         <div class="pm-right">
           <span id="playHeaderMode" class="pm-mode-pill">🏆 마라톤</span>
-          <span id="playVerTag" class="pm-ver-chip">v1.5.0</span>
+          <span id="playVerTag" class="pm-ver-chip">v1.6.0</span>
         </div>
       </header>
 
@@ -1537,7 +1582,7 @@
 
           <!-- Pause / GameOver Modal inside Playfield -->
           <div id="stageModal">
-            <div id="smBadge" class="sm-badge">PAUSED · v1.5.0</div>
+            <div id="smBadge" class="sm-badge">PAUSED · v1.6.0</div>
             <h2 id="smTitle" class="sm-title">일시정지</h2>
             <p id="smSub" class="sm-sub">준비되면 계속해서 블록을 쌓아보세요.</p>
             <div id="smSummary" class="sm-grid hidden">
@@ -1608,16 +1653,26 @@
         </aside>
       </div>
 
-      <!-- BOTTOM CENTERED STADIUM / PILL MECHANICAL HARD DROP BUTTON -->
+      <!-- BOTTOM BOARD-ALIGNED STADIUM / PILL CONTROLS (ROTATE : HARD DROP ≈ 2.5 : 7) -->
       <div id="bottomActionDeck" class="bottom-action-deck">
-        <button id="padDrop" class="mech-pad mech-drop" type="button" aria-label="하드드롭">
-          <span class="pad-ico" aria-hidden="true">⤓</span>
-          <span class="pad-txt">
-            <span class="pad-main">하드드롭</span>
-            <span class="pad-sub">HARD DROP</span>
-          </span>
-          <span class="pad-fx-layer" aria-hidden="true"></span>
-        </button>
+        <div id="deckBoardSlot" class="deck-board-slot">
+          <button id="padRotate" class="mech-pad mech-rot" type="button" aria-label="회전">
+            <span class="pad-ico" aria-hidden="true">↻</span>
+            <span class="pad-txt">
+              <span class="pad-main">회전</span>
+              <span class="pad-sub">ROTATE</span>
+            </span>
+            <span class="pad-fx-layer" aria-hidden="true"></span>
+          </button>
+          <button id="padDrop" class="mech-pad mech-drop" type="button" aria-label="하드드롭">
+            <span class="pad-ico" aria-hidden="true">⤓</span>
+            <span class="pad-txt">
+              <span class="pad-main">하드드롭</span>
+              <span class="pad-sub">HARD DROP</span>
+            </span>
+            <span class="pad-fx-layer" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
     </section>
   </div>
@@ -1628,7 +1683,7 @@
       <h2 id="pwaModalTitle">📲 TETRIS PRISM 앱 &amp; 업데이트</h2>
       <div class="pwa-card">
         <div class="pwa-meta">
-          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.5.0</span>
+          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.6.0</span>
           <span class="pwa-badge" id="pwaModeBadge">🌐 브라우저 모드</span>
         </div>
         <button class="pwa-act primary" id="btnPwaInstall">📲 홈 화면에 앱 설치</button>
@@ -1679,7 +1734,7 @@
     // =========================================================================
     // 0. APP VERSION & OTA REAL-TIME AUTO-UPDATE ENGINE (1945 호환)
     // =========================================================================
-    const APP_VERSION = '1.5.0';
+    const APP_VERSION = '1.6.0';
 
     let deferredInstallPrompt = null;
     let detectedNewVersion = null;
@@ -2534,6 +2589,8 @@
         const cabinetW = Math.min(Math.floor(stageW), totalW + gap + sideW);
         if (header) header.style.width = `${cabinetW}px`;
         if (deck) deck.style.width = `${cabinetW}px`;
+        const boardSlot = document.getElementById('deckBoardSlot');
+        if (boardSlot) boardSlot.style.width = `${totalW}px`;
       }
 
       setupHiDPI(canvas, w, h) {
@@ -3440,19 +3497,22 @@
           else this.sound.stopBgm();
         });
 
-        // Bottom Centered Stadium/Pill Mechanical Hard Drop Button ("탁탁탁" 타격 이펙트)
-        const padDrop = document.getElementById('padDrop');
-        if (padDrop) {
-          const release = () => padDrop.classList.remove('pressed');
-          padDrop.addEventListener('pointerdown', (e) => {
+        // Bottom Board-Aligned 2.5:7 Stadium/Pill Mechanical Controls ("탁탁탁" 타격 이펙트)
+        const bindMechPad = (id, isDrop, actionFn) => {
+          const btn = document.getElementById(id);
+          if (!btn) return;
+          const release = () => btn.classList.remove('pressed');
+          btn.addEventListener('pointerdown', (e) => {
             e.preventDefault();
-            this.triggerPadFeedback(padDrop, e, true);
-            this.hardDrop();
+            this.triggerPadFeedback(btn, e, isDrop);
+            actionFn();
           });
-          padDrop.addEventListener('pointerup', release);
-          padDrop.addEventListener('pointercancel', release);
-          padDrop.addEventListener('pointerleave', release);
-        }
+          btn.addEventListener('pointerup', release);
+          btn.addEventListener('pointercancel', release);
+          btn.addEventListener('pointerleave', release);
+        };
+        bindMechPad('padRotate', false, () => this.rotate(1));
+        bindMechPad('padDrop', true, () => this.hardDrop());
 
         document.getElementById('fsBtnTitle').addEventListener('click', () => this.toggleFullscreen());
         const syncFs = () => {
@@ -3585,9 +3645,18 @@
             case 'ArrowLeft':  this.keys.left = true; this.dasDir = -1; this.dasTimer = 0; this.arrTimer = 0; this.moveHorizontal(-1); break;
             case 'ArrowRight': this.keys.right = true; this.dasDir = 1; this.dasTimer = 0; this.arrTimer = 0; this.moveHorizontal(1); break;
             case 'ArrowDown':  this.keys.down = true; this.softDropTimer = 0; this.softDropStep(); break;
-            case 'ArrowUp': case 'KeyX': this.rotate(1); break;
-            case 'KeyZ': case 'ControlLeft': case 'ControlRight': this.rotate(-1); break;
-            case 'KeyA': this.rotate(2); break;
+            case 'ArrowUp': case 'KeyX':
+              this.triggerPadFeedback(document.getElementById('padRotate'), null, false);
+              this.rotate(1);
+              break;
+            case 'KeyZ': case 'ControlLeft': case 'ControlRight':
+              this.triggerPadFeedback(document.getElementById('padRotate'), null, false);
+              this.rotate(-1);
+              break;
+            case 'KeyA':
+              this.triggerPadFeedback(document.getElementById('padRotate'), null, false);
+              this.rotate(2);
+              break;
             case 'Space':
               this.triggerPadFeedback(document.getElementById('padDrop'), null, true);
               this.hardDrop();
