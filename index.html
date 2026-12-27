@@ -1190,6 +1190,85 @@
       font-size: 11.5px; font-weight: 600; line-height: 1.55; color: #fde68a;
     }
 
+    .rank-result-card {
+      padding: 12px 12px 10px;
+      border-radius: 13px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.24), transparent 58%),
+        radial-gradient(circle at 15% 85%, rgba(251, 191, 36, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(16, 30, 56, 0.96), rgba(9, 16, 32, 0.98));
+      border: 1.5px solid rgba(103, 232, 249, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+    .rank-result-card.is-new {
+      border-color: #fde047;
+      box-shadow: 0 10px 30px rgba(251, 191, 36, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .rr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .rr-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: rgba(6, 182, 212, 0.22);
+      border: 1px solid #67e8f9;
+      color: #a5f3fc;
+    }
+    .rank-result-card.is-new .rr-badge {
+      background: rgba(251, 191, 36, 0.24);
+      border-color: #fde047;
+      color: #fef08a;
+    }
+    .rr-place {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde047;
+    }
+    .rr-score {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+      letter-spacing: -0.5px;
+    }
+    .rr-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-top: -2px;
+    }
+    .rr-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .rr-stat {
+      padding: 5px 4px;
+      border-radius: 8px;
+      background: rgba(4, 10, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .rr-stat .k { font-size: 8.5px; font-weight: 800; color: #94a3b8; }
+    .rr-stat .v { font-size: 12.5px; font-weight: 900; color: #f8fafc; }
+
     .rank-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .rank-tab {
       padding: 7px 2px; border-radius: 8px;
@@ -1197,16 +1276,45 @@
       color: #cbd5e1; font-size: 10.5px; font-weight: 800; cursor: pointer;
     }
     .rank-tab.on { background: rgba(251, 191, 36, 0.22); border-color: #fbbf24; color: #fef08a; }
-    #rankList { display: flex; flex-direction: column; gap: 5px; max-height: 300px; overflow-y: auto; }
+    #rankList { display: flex; flex-direction: column; gap: 5px; max-height: 250px; overflow-y: auto; }
     .rk-row {
       display: grid; grid-template-columns: 28px 1fr 56px 42px 84px;
       align-items: center; gap: 4px; padding: 7px 8px; border-radius: 8px;
       background: rgba(255, 255, 255, 0.05); font-size: 12px; font-weight: 700;
     }
     .rk-row.hdr { background: rgba(255,255,255,0.1); color: #94a3b8; font-size: 10.5px; }
-    .rk-row.me  { background: rgba(6, 182, 212, 0.2); border: 1px solid #22d3ee; }
+    .rk-row.me  {
+      background: rgba(6, 182, 212, 0.26);
+      border: 1.5px solid #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
+    }
     .rk-sc { font-family: ui-monospace, Menlo, monospace; text-align: right; color: #fef08a; }
     .rk-mode { font-size: 9.5px; padding: 2px 4px; border-radius: 5px; text-align: center; background: rgba(255,255,255,0.1); color: #cbd5e1; }
+
+    .rank-post-btns {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+    }
+    .rank-post-btns button {
+      min-height: 46px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      touch-action: manipulation;
+    }
+    #rankReplayBtn {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      border-color: #fde047;
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.45);
+    }
+    #rankHomeBtn {
+      background: rgba(30, 41, 59, 0.94);
+      border-color: rgba(148, 163, 184, 0.45);
+    }
 
     .modal-close {
       width: 100%; padding: 11px; border-radius: 10px;
@@ -1391,7 +1499,7 @@
     <section id="titleScreen">
       <div class="title-top-bar">
         <div class="corner-stack">
-          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.6.0</button>
+          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.7.0</button>
           <button id="btnAudioTitle" class="arcade-pill" title="효과음 / 비트 설정">🔊 SFX · 🎵 OFF</button>
         </div>
 
@@ -1418,7 +1526,7 @@
           <h1 class="logo-top">TETRIS</h1>
           <div class="logo-bottom">
             <span class="logo-prism">PRISM</span>
-            <span id="titleVerTag" class="logo-ver-tag">v1.6.0</span>
+            <span id="titleVerTag" class="logo-ver-tag">v1.7.0</span>
           </div>
         </div>
 
@@ -1543,7 +1651,7 @@
       </div>
 
       <div class="title-foot">
-        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v1.6.0
+        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v1.7.0
       </div>
     </section>
 
@@ -1571,7 +1679,7 @@
         </div>
         <div class="pm-right">
           <span id="playHeaderMode" class="pm-mode-pill">🏆 마라톤</span>
-          <span id="playVerTag" class="pm-ver-chip">v1.6.0</span>
+          <span id="playVerTag" class="pm-ver-chip">v1.7.0</span>
         </div>
       </header>
 
@@ -1582,7 +1690,7 @@
 
           <!-- Pause / GameOver Modal inside Playfield -->
           <div id="stageModal">
-            <div id="smBadge" class="sm-badge">PAUSED · v1.6.0</div>
+            <div id="smBadge" class="sm-badge">PAUSED · v1.7.0</div>
             <h2 id="smTitle" class="sm-title">일시정지</h2>
             <p id="smSub" class="sm-sub">준비되면 계속해서 블록을 쌓아보세요.</p>
             <div id="smSummary" class="sm-grid hidden">
@@ -1683,7 +1791,7 @@
       <h2 id="pwaModalTitle">📲 TETRIS PRISM 앱 &amp; 업데이트</h2>
       <div class="pwa-card">
         <div class="pwa-meta">
-          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.6.0</span>
+          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.7.0</span>
           <span class="pwa-badge" id="pwaModeBadge">🌐 브라우저 모드</span>
         </div>
         <button class="pwa-act primary" id="btnPwaInstall">📲 홈 화면에 앱 설치</button>
@@ -1699,10 +1807,27 @@
     </div>
   </div>
 
-  <!-- LOCAL RANKING BOARD MODAL -->
+  <!-- LOCAL RANKING BOARD & POST-GAME RESULT MODAL -->
   <div id="rankModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rankModalTitle">
     <div class="modal-box">
       <h2 id="rankModalTitle">🏆 PRISM 랭킹 보드</h2>
+
+      <!-- Shown automatically right after Game Over / Stage Clear -->
+      <div id="rankResultCard" class="rank-result-card hidden">
+        <div class="rr-top">
+          <span id="rrBadge" class="rr-badge">GAME OVER</span>
+          <span id="rrPlace" class="rr-place">🏅 1위</span>
+        </div>
+        <div id="rrScore" class="rr-score tabular-nums">0</div>
+        <div id="rrSub" class="rr-sub">최종 점수 0점</div>
+        <div class="rr-stats">
+          <div class="rr-stat"><span id="rrS1Lbl" class="k">LINES</span><span id="rrS1Val" class="v tabular-nums" style="color:#67e8f9;">0</span></div>
+          <div class="rr-stat"><span class="k">TIME</span><span id="rrS2Val" class="v tabular-nums">00:00.0</span></div>
+          <div class="rr-stat"><span class="k">COMBO</span><span id="rrS3Val" class="v tabular-nums" style="color:#fde047;">0x</span></div>
+          <div class="rr-stat"><span class="k">BEST</span><span id="rrS4Val" class="v tabular-nums" style="color:#fde047;">0</span></div>
+        </div>
+      </div>
+
       <div class="rank-tabs">
         <button class="rank-tab on" data-rf="all">전체</button>
         <button class="rank-tab" data-rf="marathon">마라톤</button>
@@ -1711,6 +1836,11 @@
         <button class="rank-tab" data-rf="survival">서바이벌</button>
       </div>
       <div id="rankList"></div>
+
+      <div id="rankPostBtns" class="rank-post-btns hidden">
+        <button id="rankReplayBtn" type="button">▶ 다시 플레이</button>
+        <button id="rankHomeBtn" type="button">🏠 메인으로</button>
+      </div>
       <button id="rankClose" class="modal-close">닫기</button>
     </div>
   </div>
@@ -1734,7 +1864,7 @@
     // =========================================================================
     // 0. APP VERSION & OTA REAL-TIME AUTO-UPDATE ENGINE (1945 호환)
     // =========================================================================
-    const APP_VERSION = '1.6.0';
+    const APP_VERSION = '1.7.0';
 
     let deferredInstallPrompt = null;
     let detectedNewVersion = null;
@@ -2650,8 +2780,8 @@
       }
 
       recordRanking(isVictory) {
-        if (this.mode === 'sprint' && !isVictory) return;
-        if (this.score <= 0 && this.mode !== 'sprint') return;
+        if (this.mode === 'sprint' && !isVictory) { this.lastRankId = ''; return null; }
+        if (this.score <= 0 && this.mode !== 'sprint') { this.lastRankId = ''; return null; }
         const id = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         this.lastRankId = id;
         this.rankings.push({
@@ -2662,6 +2792,11 @@
         this.rankings.sort((a, b) => (a.mode === 'sprint' && b.mode === 'sprint') ? a.timeMs - b.timeMs : b.score - a.score);
         if (this.rankings.length > 50) this.rankings = this.rankings.slice(0, 50);
         this.saveRankings();
+        const modeRanks = this.rankings
+          .filter(r => r.mode === this.mode)
+          .sort((a, b) => this.mode === 'sprint' ? a.timeMs - b.timeMs : b.score - a.score);
+        const idx = modeRanks.findIndex(r => r.id === id);
+        return idx >= 0 ? idx + 1 : null;
       }
 
       renderRankingModal() {
@@ -3069,19 +3204,12 @@
           }
         }
         this.saveBestScores();
-        this.recordRanking(isVictory);
+        const rankPos = this.recordRanking(isVictory);
         this.syncHUD();
+        document.getElementById('stageModal').classList.remove('show');
 
-        this.showStageModal({
-          badge: isVictory ? (isNew ? 'NEW SPRINT RECORD!' : '40 LINES CLEARED!') : (isNew ? 'NEW RECORD!' : `GAME OVER · v${APP_VERSION}`),
-          title: isVictory ? 'STAGE CLEAR!' : (this.mode === 'ultra' ? 'TIME UP!' : 'GAME OVER'),
-          sub: isVictory
-            ? `40라인을 ${this.formatTime(this.elapsedMs)} 만에 완주했습니다!`
-            : (this.mode === 'survival' ? `WAVE ${this.wave} 돌파 · 카운터 ${this.countersDone}회 · ${this.score.toLocaleString()}점` : `최종 점수 ${this.score.toLocaleString()}점 · 최대 ${this.maxCombo} 콤보`),
-          summary: true,
-          primaryText: '▶ 다시 플레이',
-          showRestart: false,
-        });
+        // Immediately show Score & Ranking screen on game end!
+        this.openRankModal({ postGame: true, isVictory, isNew, rankPos });
       }
 
       togglePause() {
@@ -3123,22 +3251,93 @@
 
       openPwaModal() {
         if (this.state === 'playing') this.togglePause();
-        this.pwaOpen = true; this.rankOpen = false;
+        this.pwaOpen = true; this.rankOpen = false; this.rankPostGame = false;
         document.getElementById('rankModal').classList.remove('show');
         pwaModal.classList.add('show');
         refreshPwaUi(); this.sound.sel();
       }
       closePwaModal() { this.pwaOpen = false; pwaModal.classList.remove('show'); this.sound.sel(); }
 
-      openRankModal() {
-        if (this.state === 'playing') this.togglePause();
-        this.rankOpen = true; this.pwaOpen = false;
+      openRankModal(opts = {}) {
+        const postGame = !!opts.postGame;
+        if (!postGame && this.state === 'playing') this.togglePause();
+        this.rankOpen = true;
+        this.rankPostGame = postGame;
+        this.pwaOpen = false;
         pwaModal.classList.remove('show');
+
+        const titleEl = document.getElementById('rankModalTitle');
+        const resCard = document.getElementById('rankResultCard');
+        const postBtns = document.getElementById('rankPostBtns');
+        const closeBtn = document.getElementById('rankClose');
+
+        if (postGame) {
+          const { isVictory = false, isNew = false, rankPos = null } = opts;
+          this.rankFilter = this.mode;
+          document.querySelectorAll('[data-rf]').forEach(t => t.classList.toggle('on', t.dataset.rf === this.rankFilter));
+
+          if (titleEl) {
+            titleEl.textContent = isVictory
+              ? '🎉 STAGE CLEAR · 점수 랭킹'
+              : (this.mode === 'ultra' ? '⏱️ TIME UP · 점수 랭킹' : '🏆 게임 종료 · 점수 랭킹');
+          }
+          if (resCard) {
+            resCard.classList.remove('hidden');
+            resCard.classList.toggle('is-new', !!isNew);
+            document.getElementById('rrBadge').textContent = isVictory
+              ? (isNew ? '✨ NEW SPRINT RECORD!' : '40L CLEAR!')
+              : (isNew ? '✨ NEW RECORD!' : (this.mode === 'ultra' ? '2MIN TIME UP' : 'GAME OVER'));
+            document.getElementById('rrPlace').textContent = rankPos
+              ? `🏅 이번 기록 ${rankPos}위`
+              : (this.mode === 'sprint' ? '40줄 미완주' : '0점 미등록');
+            document.getElementById('rrScore').textContent = (this.mode === 'sprint' && isVictory)
+              ? this.formatTime(this.elapsedMs)
+              : `${this.score.toLocaleString()}점`;
+            document.getElementById('rrSub').textContent = isVictory
+              ? `${this.playerNick} · 40라인 완주 기록 ${this.formatTime(this.elapsedMs)}`
+              : (this.mode === 'survival'
+                  ? `${this.playerNick} · WAVE ${this.wave} 돌파 · 카운터 ${this.countersDone}회`
+                  : `${this.playerNick} · ${this.lines}라인 클리어 · 최대 ${this.maxCombo} 콤보`);
+            document.getElementById('rrS1Lbl').textContent = this.mode === 'survival' ? 'WAVE' : 'LINES';
+            document.getElementById('rrS1Val').textContent = this.mode === 'survival' ? `W${this.wave}` : `${this.lines}`;
+            document.getElementById('rrS2Val').textContent = this.formatTime(this.elapsedMs);
+            document.getElementById('rrS3Val').textContent = `${this.maxCombo}x`;
+            document.getElementById('rrS4Val').textContent = this.mode === 'sprint'
+              ? (this.bestScores.sprint !== null ? this.formatTimeShort(this.bestScores.sprint) : '--:--')
+              : (this.mode === 'survival'
+                  ? `W${this.bestScores.survivalWave || 1}`
+                  : (this.bestScores[this.mode] || 0).toLocaleString());
+          }
+          if (postBtns) postBtns.classList.remove('hidden');
+          if (closeBtn) closeBtn.classList.add('hidden');
+        } else {
+          if (titleEl) titleEl.textContent = '🏆 PRISM 랭킹 보드';
+          if (resCard) resCard.classList.add('hidden');
+          if (postBtns) postBtns.classList.add('hidden');
+          if (closeBtn) closeBtn.classList.remove('hidden');
+        }
+
         this.renderRankingModal();
         document.getElementById('rankModal').classList.add('show');
-        this.sound.sel();
+        if (postGame) {
+          requestAnimationFrame(() => {
+            const myRow = document.querySelector('#rankList .rk-row.me');
+            if (myRow) myRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          });
+        } else {
+          this.sound.sel();
+        }
       }
-      closeRankModal() { this.rankOpen = false; document.getElementById('rankModal').classList.remove('show'); this.sound.sel(); }
+      closeRankModal(playSound = true, toTitleIfEnded = true) {
+        const wasPost = this.rankPostGame;
+        this.rankOpen = false;
+        this.rankPostGame = false;
+        document.getElementById('rankModal').classList.remove('show');
+        if (playSound) this.sound.sel();
+        if (wasPost && toTitleIfEnded && (this.state === 'gameover' || this.state === 'victory')) {
+          this.goToTitle();
+        }
+      }
 
       // =======================================================================
       // 7. DIRECT TOUCH GESTURE ENGINE (MOBILE & TABLET)
@@ -3538,7 +3737,17 @@
 
         document.getElementById('rankBtn').addEventListener('click', () => this.openRankModal());
         document.getElementById('rankClose').addEventListener('click', () => this.closeRankModal());
-        document.getElementById('rankModal').addEventListener('click', (e) => { if (e.target === document.getElementById('rankModal')) this.closeRankModal(); });
+        document.getElementById('rankReplayBtn').addEventListener('click', () => {
+          this.closeRankModal(false, false);
+          this.startNewGame();
+        });
+        document.getElementById('rankHomeBtn').addEventListener('click', () => {
+          this.closeRankModal(true, false);
+          this.goToTitle();
+        });
+        document.getElementById('rankModal').addEventListener('click', (e) => {
+          if (e.target === document.getElementById('rankModal') && !this.rankPostGame) this.closeRankModal();
+        });
         document.querySelectorAll('[data-rf]').forEach(tab => {
           tab.addEventListener('click', () => {
             this.rankFilter = tab.dataset.rf;
@@ -3625,7 +3834,11 @@
             return;
           }
           if (this.pwaOpen) { if (e.code === 'Escape') this.closePwaModal(); return; }
-          if (this.rankOpen) { if (e.code === 'Escape') this.closeRankModal(); return; }
+          if (this.rankOpen) {
+            if (e.code === 'Escape') this.closeRankModal();
+            else if (e.code === 'Enter' && this.rankPostGame) { this.closeRankModal(false, false); this.startNewGame(); }
+            return;
+          }
 
           if (e.code === 'Enter') {
             if (this.state === 'gameover' || this.state === 'victory') this.startNewGame();
