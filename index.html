@@ -434,13 +434,43 @@
     /* =====================================================================
        4 COLLECTIBLE ARCADE GAME MODE CARDS (2x2 Portrait / 4-Col Landscape)
        ===================================================================== */
+    .mode-select-row {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .mode-select-hdr {
       font-size: 12px;
       font-weight: 900;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: #7dd3fc;
       text-transform: uppercase;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+    .ghost-lobby-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      touch-action: manipulation;
+      background: rgba(16, 185, 129, 0.20);
+      border: 1px solid rgba(52, 211, 153, 0.62);
+      color: #a7f3d0;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .ghost-lobby-btn:active { transform: scale(0.94); }
+    .ghost-lobby-btn.off {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(148, 163, 184, 0.36);
+      color: #94a3b8;
+      box-shadow: none;
     }
 
     .mode-cards-grid {
@@ -739,6 +769,25 @@
       background: rgba(251, 191, 36, 0.22);
       border-color: rgba(253, 224, 71, 0.65);
       color: #fef08a;
+    }
+    .pm-ghost-btn {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 900;
+      background: rgba(16, 185, 129, 0.20);
+      border: 1px solid rgba(52, 211, 153, 0.62);
+      color: #a7f3d0;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .pm-ghost-btn:active { transform: scale(0.93); }
+    .pm-ghost-btn.off {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(148, 163, 184, 0.36);
+      color: #94a3b8;
     }
 
     .play-stage-wrap {
@@ -1594,17 +1643,21 @@
       .ctrl-seg { padding: 6px 8px; }
       .ctrl-seg .cs-title { font-size: 12px; }
       .ctrl-seg .cs-sub { font-size: 8.5px; }
+      .mode-select-hdr { font-size: 10px; letter-spacing: 0.08em; }
+      .ghost-lobby-btn { font-size: 9.5px; padding: 3px 8px; }
 
       #playScreen {
         padding: max(4px, env(safe-area-inset-top, 0px)) 4px max(8px, env(safe-area-inset-bottom, 0px));
         gap: 8px;
       }
-      .play-marquee-bar { height: 40px; padding: 0 9px; border-radius: 10px; }
+      .play-marquee-bar { height: 40px; padding: 0 8px; border-radius: 10px; }
       .pm-emblem { width: 22px; height: 22px; border-radius: 6px; }
-      .pm-title { font-size: 13.5px; letter-spacing: 0.05em; }
+      .pm-title { font-size: 12.5px; letter-spacing: 0.04em; }
       .pm-sub { display: none; }
+      .pm-right { gap: 4px; }
       .pm-mode-pill { font-size: 8.5px; padding: 2px 6px; }
       .pm-ctrl-btn { font-size: 8.5px; padding: 2px 6px; }
+      .pm-ghost-btn { font-size: 8.5px; padding: 2px 6px; }
       .pm-ver-chip { display: none; }
       .play-stage-wrap { flex: 0 1 auto; gap: 4px; }
       .right-sidebar { width: 86px; gap: 5px; }
@@ -1762,7 +1815,7 @@
     <section id="titleScreen">
       <div class="title-top-bar">
         <div class="corner-stack">
-          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v2.0.0</button>
+          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v2.1.0</button>
           <button id="btnAudioTitle" class="arcade-pill" title="효과음 / 비트 설정">🔊 SFX · 🎵 OFF</button>
         </div>
 
@@ -1789,7 +1842,7 @@
           <h1 class="logo-top">TETRIS</h1>
           <div class="logo-bottom">
             <span class="logo-prism">PRISM</span>
-            <span id="titleVerTag" class="logo-ver-tag">v2.0.0</span>
+            <span id="titleVerTag" class="logo-ver-tag">v2.1.0</span>
           </div>
         </div>
 
@@ -1821,7 +1874,10 @@
           </button>
         </div>
 
-        <div class="mode-select-hdr">SELECT GAME MODE · 모드를 선택해 출격하세요</div>
+        <div class="mode-select-row">
+          <div class="mode-select-hdr">SELECT GAME MODE · 모드를 선택해 출격하세요</div>
+          <button id="btnGhostLobby" class="ghost-lobby-btn" type="button" title="블록 낙하 위치 미리보기(고스트) 켜기/끄기">👁️ 낙하 미리보기 ON</button>
+        </div>
 
         <!-- 4 COLLECTIBLE ARCADE GAME MODE CARDS -->
         <div class="mode-cards-grid">
@@ -1926,7 +1982,7 @@
       </div>
 
       <div class="title-foot">
-        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v2.0.0
+        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v2.1.0
       </div>
     </section>
 
@@ -1953,9 +2009,10 @@
           </div>
         </div>
         <div class="pm-right">
+          <button id="btnGhostToggle" class="pm-ghost-btn" type="button" title="블록 낙하 위치 미리보기 켜기/끄기 (단축키 G)">👁️ 가이드</button>
           <button id="btnCtrlToggle" class="pm-ctrl-btn" type="button" title="터치 / 조이스틱 조작 모드 전환">👆 터치</button>
           <span id="playHeaderMode" class="pm-mode-pill">🏆 마라톤</span>
-          <span id="playVerTag" class="pm-ver-chip">v2.0.0</span>
+          <span id="playVerTag" class="pm-ver-chip">v2.1.0</span>
         </div>
       </header>
 
@@ -1966,7 +2023,7 @@
 
           <!-- Pause / GameOver Modal inside Playfield -->
           <div id="stageModal">
-            <div id="smBadge" class="sm-badge">PAUSED · v2.0.0</div>
+            <div id="smBadge" class="sm-badge">PAUSED · v2.1.0</div>
             <h2 id="smTitle" class="sm-title">일시정지</h2>
             <p id="smSub" class="sm-sub">준비되면 계속해서 블록을 쌓아보세요.</p>
             <div id="smSummary" class="sm-grid hidden">
@@ -2086,7 +2143,7 @@
       <h2 id="pwaModalTitle">📲 TETRIS PRISM 앱 &amp; 업데이트</h2>
       <div class="pwa-card">
         <div class="pwa-meta">
-          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v2.0.0</span>
+          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v2.1.0</span>
           <span class="pwa-badge" id="pwaModeBadge">🌐 브라우저 모드</span>
         </div>
         <button class="pwa-act primary" id="btnPwaInstall">📲 홈 화면에 앱 설치</button>
@@ -2159,7 +2216,7 @@
     // =========================================================================
     // 0. APP VERSION & OTA REAL-TIME AUTO-UPDATE ENGINE (1945 호환)
     // =========================================================================
-    const APP_VERSION = '2.0.0';
+    const APP_VERSION = '2.1.0';
 
     let deferredInstallPrompt = null;
     let detectedNewVersion = null;
@@ -3235,6 +3292,7 @@
         this.mode = 'marathon'; // marathon | sprint | ultra | survival
         this.theme = this.loadTheme();
         this.ctrlMode = this.loadCtrlMode(); // 'touch' | 'joystick'
+        this.showGhost = this.loadGhost();   // true (ON) | false (OFF)
         this.state = 'title'; // title | playing | paused | gameover | victory
         this.board = this.createEmptyBoard();
         this.bag = []; this.queue = [];
@@ -3274,6 +3332,7 @@
 
         this.applyTheme(this.theme);
         this.applyCtrlMode(this.ctrlMode, false);
+        this.applyGhost(this.showGhost, false);
         this.bindUI();
         this.bindDirectTouchGestures();
         this.bindKeyboard();
@@ -3352,6 +3411,8 @@
       saveTheme(t) { try { localStorage.setItem('tetris_prism_theme_v1', t); } catch {} }
       loadCtrlMode() { try { return localStorage.getItem('tetris_prism_ctrl_v1') === 'joystick' ? 'joystick' : 'touch'; } catch { return 'touch'; } }
       saveCtrlMode(m) { try { localStorage.setItem('tetris_prism_ctrl_v1', m); } catch {} }
+      loadGhost() { try { return localStorage.getItem('tetris_prism_ghost_v1') !== '0'; } catch { return true; } }
+      saveGhost(on) { try { localStorage.setItem('tetris_prism_ghost_v1', on ? '1' : '0'); } catch {} }
       loadBestScores() {
         try {
           const r = localStorage.getItem('tetris_prism_best_v1');
@@ -3362,6 +3423,28 @@
       saveBestScores() { try { localStorage.setItem('tetris_prism_best_v1', JSON.stringify(this.bestScores)); } catch {} }
       loadRankings() { try { const r = localStorage.getItem('tetris_prism_ranks_v1'); return r ? JSON.parse(r) : []; } catch { return []; } }
       saveRankings() { try { localStorage.setItem('tetris_prism_ranks_v1', JSON.stringify(this.rankings)); } catch {} }
+
+      applyGhost(on, notify = false) {
+        this.showGhost = !!on;
+        this.saveGhost(this.showGhost);
+
+        const playBtn = document.getElementById('btnGhostToggle');
+        if (playBtn) {
+          playBtn.classList.toggle('off', !this.showGhost);
+          playBtn.textContent = this.showGhost ? '👁️ 가이드' : '⊘ 가이드';
+          playBtn.setAttribute('aria-pressed', String(this.showGhost));
+          playBtn.title = this.showGhost ? '낙하 위치 미리보기 켜짐 (누르면 끄기)' : '낙하 위치 미리보기 꺼짐 (누르면 켜기)';
+        }
+        const lobbyBtn = document.getElementById('btnGhostLobby');
+        if (lobbyBtn) {
+          lobbyBtn.classList.toggle('off', !this.showGhost);
+          lobbyBtn.textContent = this.showGhost ? '👁️ 낙하 미리보기 ON' : '⊘ 낙하 미리보기 OFF';
+          lobbyBtn.setAttribute('aria-pressed', String(this.showGhost));
+        }
+        if (notify) {
+          showToast(this.showGhost ? '👁️ 낙하 위치 미리보기(고스트)를 켰습니다!' : '⊘ 낙하 위치 미리보기(고스트)를 껐습니다!');
+        }
+      }
 
       releaseVirtualKeys() {
         this.keys.left = false;
@@ -4173,7 +4256,7 @@
 
         this.fx.drawBackground(ctx, w, h, this.theme, this.fever / 100, this.getDangerLevel(), now);
 
-        if (this.active && this.state === 'playing') {
+        if (this.showGhost && this.active && this.state === 'playing') {
           const cells = this.getActiveCells();
           if (cells.length) {
             const minX = Math.min(...cells.map(c => c.x)), maxX = Math.max(...cells.map(c => c.x));
@@ -4189,12 +4272,15 @@
             if (this.board[r][c]) drawJewelCell(ctx, c * CELL, (r - HIDDEN_ROWS) * CELL, CELL, this.board[r][c]);
 
         if (this.active && (this.state === 'playing' || this.state === 'paused')) {
-          const ghostY = this.getGhostY(), mat = this.active.matrix;
-          if (ghostY > this.active.y) {
-            for (let r = 0; r < mat.length; r++)
-              for (let c = 0; c < mat[r].length; c++)
-                if (mat[r][c] && ghostY + r >= HIDDEN_ROWS)
-                  drawJewelCell(ctx, (this.active.x + c) * CELL, (ghostY + r - HIDDEN_ROWS) * CELL, CELL, this.active.type, { ghost: true });
+          const mat = this.active.matrix;
+          if (this.showGhost) {
+            const ghostY = this.getGhostY();
+            if (ghostY > this.active.y) {
+              for (let r = 0; r < mat.length; r++)
+                for (let c = 0; c < mat[r].length; c++)
+                  if (mat[r][c] && ghostY + r >= HIDDEN_ROWS)
+                    drawJewelCell(ctx, (this.active.x + c) * CELL, (ghostY + r - HIDDEN_ROWS) * CELL, CELL, this.active.type, { ghost: true });
+            }
           }
           const lockRatio = this.isGrounded() ? Math.min(1, this.lockTimer / this.LOCK_DELAY_MS) : 0;
           const lockPulse = lockRatio > 0 ? lockRatio * (0.55 + 0.45 * Math.sin(now * 0.025)) : 0;
@@ -4386,6 +4472,14 @@
             this.sound.sel();
           });
         }
+
+        // Ghost Piece (낙하 위치 미리보기) ON/OFF Toggle (Lobby + Play Header Live Toggle)
+        const toggleGhost = () => {
+          this.applyGhost(!this.showGhost, true);
+          this.sound.sel();
+        };
+        document.getElementById('btnGhostLobby')?.addEventListener('click', toggleGhost);
+        document.getElementById('btnGhostToggle')?.addEventListener('click', toggleGhost);
 
         document.getElementById('btnAudioTitle').addEventListener('click', () => {
           if (this.sound.sfxEnabled && !this.sound.bgmEnabled) this.sound.bgmEnabled = true;
@@ -4654,6 +4748,7 @@
           }
           if (e.code === 'KeyR' && this.state !== 'title') { this.startNewGame(); return; }
           if (e.code === 'KeyF') { this.toggleFullscreen(); return; }
+          if (e.code === 'KeyG' && !e.repeat) { this.applyGhost(!this.showGhost, true); this.sound.sel(); return; }
           if (this.state !== 'playing' || e.repeat) return;
 
           switch (e.code) {
