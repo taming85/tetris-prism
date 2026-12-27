@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tetris-prism-v1.9.0';
+const CACHE_NAME = 'tetris-prism-v2.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',

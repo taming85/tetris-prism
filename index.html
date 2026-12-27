@@ -391,6 +391,46 @@
     .theme-dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
     .theme-btn.on { border-color: #fde047; background: rgba(253, 224, 71, 0.16); color: #fef08a; }
 
+    /* Touch Mode vs Joystick Mode Segmented Selector */
+    .ctrl-mode-bar {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      padding: 5px;
+      border-radius: 13px;
+      background: rgba(9, 17, 33, 0.88);
+      border: 1.5px solid rgba(125, 211, 252, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .ctrl-seg {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+    .ctrl-seg:active { transform: scale(0.97); }
+    .ctrl-seg .cs-title { font-size: 13px; font-weight: 900; letter-spacing: 0.02em; }
+    .ctrl-seg .cs-sub   { font-size: 9.5px; font-weight: 700; color: #94a3b8; }
+    .ctrl-seg.on {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.42), rgba(6, 182, 212, 0.28));
+      border-color: #67e8f9;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .ctrl-seg.on .cs-sub { color: #bae6fd; }
+
     /* =====================================================================
        4 COLLECTIBLE ARCADE GAME MODE CARDS (2x2 Portrait / 4-Col Landscape)
        ===================================================================== */
@@ -680,6 +720,25 @@
       border: 1px solid rgba(148, 163, 184, 0.35);
       color: #cbd5e1;
       white-space: nowrap;
+    }
+    .pm-ctrl-btn {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 900;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.52);
+      color: #e0f2fe;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .pm-ctrl-btn:active { transform: scale(0.93); }
+    body.ctrl-joystick .pm-ctrl-btn {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: rgba(253, 224, 71, 0.65);
+      color: #fef08a;
     }
 
     .play-stage-wrap {
@@ -1034,6 +1093,183 @@
       white-space: nowrap;
     }
 
+    /* =====================================================================
+       JOYSTICK MODE: HANDHELD ARCADE CONTROLLER DECK (4-WAY D-PAD + ROTATE & DROP)
+       Shown ONLY when body.ctrl-joystick is active; Touch Mode keeps v1.9.0 UI!
+       ===================================================================== */
+    body.ctrl-joystick .bottom-action-deck { display: none; }
+    .joystick-deck {
+      display: none;
+      width: 100%;
+      max-width: 980px;
+      padding-top: 12px;
+      padding-bottom: 4px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+    }
+    body.ctrl-joystick .joystick-deck { display: flex; }
+
+    .joy-console {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 22% 50%, rgba(56, 189, 248, 0.14), transparent 52%),
+        radial-gradient(circle at 80% 50%, rgba(251, 191, 36, 0.12), transparent 52%),
+        linear-gradient(180deg, rgba(16, 28, 52, 0.94), rgba(8, 14, 28, 0.98));
+      border: 1.5px solid rgba(125, 211, 252, 0.36);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      touch-action: none;
+    }
+
+    /* LEFT: 4-Way Arcade Cross Directional Pad (방향키) */
+    .dpad-cross {
+      display: grid;
+      grid-template-columns: repeat(3, 46px);
+      grid-template-rows: repeat(3, 40px);
+      gap: 3px;
+      align-items: center;
+      justify-items: center;
+      flex-shrink: 0;
+    }
+    .dpad-pivot {
+      grid-column: 2;
+      grid-row: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 7px;
+      background: radial-gradient(circle at 50% 45%, #1e293b, #0b1324 75%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dpad-pivot::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(125, 211, 252, 0.4), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+    .dpad-key {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      border: 1.5px solid rgba(148, 197, 255, 0.45);
+      background: linear-gradient(180deg, #273c63 0%, #172642 58%, #0e182d 100%);
+      color: #e0f2fe;
+      font-size: 17px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 4px 0 #070d1a,
+        0 6px 14px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.05s ease, box-shadow 0.05s ease, border-color 0.06s ease, background 0.06s ease;
+    }
+    .dpad-key.k-up    { grid-column: 2; grid-row: 1; border-radius: 10px 10px 4px 4px; }
+    .dpad-key.k-left  { grid-column: 1; grid-row: 2; border-radius: 10px 4px 4px 10px; }
+    .dpad-key.k-right { grid-column: 3; grid-row: 2; border-radius: 4px 10px 10px 4px; }
+    .dpad-key.k-down  { grid-column: 2; grid-row: 3; border-radius: 4px 4px 10px 10px; }
+    .dpad-key:active,
+    .dpad-key.pressed {
+      transform: translateY(3px) scale(0.96);
+      border-color: #67e8f9;
+      background: linear-gradient(180deg, #0284c7, #0369a1);
+      color: #ffffff;
+      box-shadow:
+        0 1px 0 #070d1a,
+        0 0 18px rgba(56, 189, 248, 0.78),
+        inset 0 0 10px rgba(255, 255, 255, 0.35);
+    }
+
+    /* RIGHT: Twin Arcade Action Buttons (회전 + 하드드롭) */
+    .joy-actions {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.92fr 1.15fr;
+      gap: 10px;
+      align-items: center;
+      max-width: 260px;
+      padding-bottom: 5px;
+    }
+    .joy-act-btn {
+      position: relative;
+      height: 88px;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transform: translateY(0);
+      transition: transform 0.055s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.055s ease, filter 0.06s ease, border-color 0.08s ease;
+    }
+    .joy-act-btn::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 14px;
+      right: 14px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+      pointer-events: none;
+    }
+    .joy-act-btn.joy-rot {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 50%, #92400e 100%);
+      border-color: #fde68a;
+      box-shadow: 0 6px 0 #5c2606, 0 10px 20px rgba(245, 158, 11, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    }
+    .joy-act-btn.joy-drop {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 50%, #075985 100%);
+      border-color: #bae6fd;
+      box-shadow: 0 6px 0 #082f49, 0 10px 24px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .joy-act-btn:active,
+    .joy-act-btn.pressed {
+      transform: translateY(5px) scale(0.97);
+      filter: brightness(1.28) saturate(1.16);
+      border-color: #ffffff;
+    }
+    .joy-act-btn.joy-rot:active,
+    .joy-act-btn.joy-rot.pressed {
+      box-shadow: 0 1px 0 #5c2606, 0 0 26px rgba(253, 224, 71, 0.9), inset 0 0 16px rgba(255, 255, 255, 0.42);
+    }
+    .joy-act-btn.joy-drop:active,
+    .joy-act-btn.joy-drop.pressed {
+      box-shadow: 0 1px 0 #082f49, 0 0 28px rgba(103, 232, 249, 0.94), inset 0 0 18px rgba(255, 255, 255, 0.44);
+    }
+    .joy-act-btn.hit-kick { animation: padKick 0.16s cubic-bezier(0.18, 0.95, 0.32, 1.25); }
+    .joy-ico { position: relative; z-index: 2; font-size: 28px; line-height: 1; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,0.42); }
+    .joy-lbl { position: relative; z-index: 2; font-size: 13.5px; font-weight: 900; text-shadow: 0 2px 5px rgba(0,0,0,0.42); white-space: nowrap; }
+    .joy-sub { position: relative; z-index: 2; font-size: 8.5px; font-weight: 800; letter-spacing: 0.1em; color: rgba(255,255,255,0.82); }
+
     /* Dynamic Tactile Impact FX Layer inside Rectangular Pads */
     .pad-fx-layer {
       position: absolute;
@@ -1355,17 +1591,21 @@
       .mc-play-bar { padding: 7px 8px; font-size: 11.5px; }
       .lobby-gesture-bar { grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 6px 8px; }
       .lg-item { font-size: 10px; }
+      .ctrl-seg { padding: 6px 8px; }
+      .ctrl-seg .cs-title { font-size: 12px; }
+      .ctrl-seg .cs-sub { font-size: 8.5px; }
 
       #playScreen {
         padding: max(4px, env(safe-area-inset-top, 0px)) 4px max(8px, env(safe-area-inset-bottom, 0px));
         gap: 8px;
       }
-      .play-marquee-bar { height: 40px; padding: 0 10px; border-radius: 10px; }
+      .play-marquee-bar { height: 40px; padding: 0 9px; border-radius: 10px; }
       .pm-emblem { width: 22px; height: 22px; border-radius: 6px; }
-      .pm-title { font-size: 14.5px; letter-spacing: 0.06em; }
+      .pm-title { font-size: 13.5px; letter-spacing: 0.05em; }
       .pm-sub { display: none; }
-      .pm-mode-pill { font-size: 9px; padding: 2px 7px; }
-      .pm-ver-chip { font-size: 8.5px; padding: 2px 5px; }
+      .pm-mode-pill { font-size: 8.5px; padding: 2px 6px; }
+      .pm-ctrl-btn { font-size: 8.5px; padding: 2px 6px; }
+      .pm-ver-chip { display: none; }
       .play-stage-wrap { flex: 0 1 auto; gap: 4px; }
       .right-sidebar { width: 86px; gap: 5px; }
       .util-strip { gap: 3px; }
@@ -1388,6 +1628,14 @@
       .pad-ico { font-size: 26px; }
       .pad-main { font-size: 16.5px; }
       .pad-sub { font-size: 8.5px; }
+
+      .joystick-deck { padding-top: 10px; }
+      .joy-console { padding: 9px 11px; border-radius: 15px; gap: 10px; }
+      .dpad-cross { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 39px); }
+      .joy-actions { gap: 8px; }
+      .joy-act-btn { height: 84px; border-radius: 15px; }
+      .joy-ico { font-size: 26px; }
+      .joy-lbl { font-size: 13px; }
     }
 
     @media (max-width: 520px) and (min-height: 820px) {
@@ -1396,6 +1644,9 @@
       .mech-pad { width: clamp(232px, 86%, 286px); height: 70px; }
       .pad-ico { font-size: 28px; }
       .pad-main { font-size: 17.5px; }
+      .joystick-deck { padding-top: 14px; }
+      .dpad-cross { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 42px); }
+      .joy-act-btn { height: 92px; }
     }
 
     @media (max-width: 520px) and (max-height: 790px) {
@@ -1405,6 +1656,12 @@
       .mech-pad { height: 58px; }
       .pad-ico { font-size: 23px; }
       .pad-main { font-size: 15px; }
+      .joystick-deck { padding-top: 6px; }
+      .joy-console { padding: 7px 10px; }
+      .dpad-cross { grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(3, 34px); }
+      .joy-act-btn { height: 74px; }
+      .joy-ico { font-size: 23px; }
+      .joy-lbl { font-size: 12px; }
     }
 
     /* Galaxy Tab S8 / S8+ Portrait (800x1280 / 876x1400) */
@@ -1421,6 +1678,7 @@
       .pm-title { font-size: 20px; letter-spacing: 0.09em; }
       .pm-sub { font-size: 10px; }
       .pm-mode-pill { font-size: 11px; padding: 4px 11px; }
+      .pm-ctrl-btn { font-size: 11px; padding: 4px 10px; }
       .pm-ver-chip { font-size: 10.5px; }
       .play-stage-wrap { gap: 12px; }
       .right-sidebar { width: 192px; gap: 9px; }
@@ -1434,12 +1692,22 @@
       .pad-ico { font-size: 31px; }
       .pad-main { font-size: 19.5px; }
       .pad-sub { font-size: 10.5px; }
+
+      .joystick-deck { padding-top: 14px; }
+      .joy-console { padding: 12px 24px; border-radius: 20px; }
+      .dpad-cross { grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 46px); gap: 4px; }
+      .dpad-key { font-size: 20px; }
+      .joy-actions { max-width: 340px; gap: 14px; }
+      .joy-act-btn { height: 104px; border-radius: 20px; }
+      .joy-ico { font-size: 34px; }
+      .joy-lbl { font-size: 16px; }
+      .joy-sub { font-size: 9.5px; }
     }
 
     /* Galaxy Tab S8 / S8+ Landscape & Desktop (1280x800 / 1400x876) */
     @media (min-width: 960px) and (max-height: 920px) {
       .mode-cards-grid { grid-template-columns: repeat(4, 1fr); max-width: 960px; }
-      .pilot-strip, .lobby-gesture-bar, .title-top-bar { max-width: 960px; }
+      .pilot-strip, .ctrl-mode-bar, .lobby-gesture-bar, .title-top-bar { max-width: 960px; }
       .lobby-center { max-width: 960px; }
       #playScreen { padding: max(6px, env(safe-area-inset-top, 0px)) 10px max(8px, env(safe-area-inset-bottom, 0px)); gap: 6px; }
       .play-marquee-bar { height: 38px; padding: 0 12px; border-radius: 10px; }
@@ -1455,6 +1723,15 @@
       .pad-ico { font-size: 23px; }
       .pad-main { font-size: 15.5px; }
       .pad-sub { font-size: 8.5px; }
+
+      .joystick-deck { padding-top: 8px; }
+      .joy-console { padding: 8px 16px; border-radius: 15px; }
+      .dpad-cross { grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(3, 34px); }
+      .dpad-key { font-size: 15px; }
+      .joy-actions { max-width: 240px; gap: 10px; }
+      .joy-act-btn { height: 74px; border-radius: 15px; }
+      .joy-ico { font-size: 24px; }
+      .joy-lbl { font-size: 12.5px; }
     }
   </style>
 </head>
@@ -1485,7 +1762,7 @@
     <section id="titleScreen">
       <div class="title-top-bar">
         <div class="corner-stack">
-          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.9.0</button>
+          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v2.0.0</button>
           <button id="btnAudioTitle" class="arcade-pill" title="효과음 / 비트 설정">🔊 SFX · 🎵 OFF</button>
         </div>
 
@@ -1512,7 +1789,7 @@
           <h1 class="logo-top">TETRIS</h1>
           <div class="logo-bottom">
             <span class="logo-prism">PRISM</span>
-            <span id="titleVerTag" class="logo-ver-tag">v1.9.0</span>
+            <span id="titleVerTag" class="logo-ver-tag">v2.0.0</span>
           </div>
         </div>
 
@@ -1530,6 +1807,18 @@
             <button class="theme-btn" data-theme="aurora"><span class="theme-dot" style="background:#10b981;color:#10b981;"></span>오로라</button>
             <button class="theme-btn" data-theme="forge"><span class="theme-dot" style="background:#f97316;color:#f97316;"></span>포지</button>
           </div>
+        </div>
+
+        <!-- Touch Mode vs Joystick Mode Selector -->
+        <div class="ctrl-mode-bar" role="group" aria-label="조작 모드 선택">
+          <button id="btnModeTouch" class="ctrl-seg on" type="button" data-ctrl="touch">
+            <span class="cs-title">👆 터치 모드</span>
+            <span class="cs-sub">화면 드래그·탭 + 하단 하드드롭</span>
+          </button>
+          <button id="btnModeJoystick" class="ctrl-seg" type="button" data-ctrl="joystick">
+            <span class="cs-title">🕹️ 조이스틱 모드</span>
+            <span class="cs-sub">하단 방향키 + 회전 · 하드드롭</span>
+          </button>
         </div>
 
         <div class="mode-select-hdr">SELECT GAME MODE · 모드를 선택해 출격하세요</div>
@@ -1627,8 +1916,8 @@
           </button>
         </div>
 
-        <!-- Gesture Quick Guide Strip -->
-        <div class="lobby-gesture-bar">
+        <!-- Gesture Quick Guide Strip (auto-syncs to Touch vs Joystick mode) -->
+        <div id="lobbyGestureBar" class="lobby-gesture-bar">
           <div class="lg-item">↔️ 좌우 드래그 이동</div>
           <div class="lg-item">👆 화면 탭 회전</div>
           <div class="lg-item">👇 아래로 드래그 소프트드롭</div>
@@ -1637,13 +1926,13 @@
       </div>
 
       <div class="title-foot">
-        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v1.9.0
+        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v2.0.0
       </div>
     </section>
 
     <!-- ===================================================================
          SCREEN 2: PURE DEDICATED GAMEPLAY SCREEN
-         Top Arcade Marquee + Maximized Playfield + Right HUD + Centered Pill Drop
+         Top Arcade Marquee + Maximized Playfield + Right HUD + Touch/Joystick Deck
          =================================================================== -->
     <section id="playScreen">
       <!-- TOP DESIGNED TETRIS PRISM ARCADE MARQUEE HEADER -->
@@ -1664,8 +1953,9 @@
           </div>
         </div>
         <div class="pm-right">
+          <button id="btnCtrlToggle" class="pm-ctrl-btn" type="button" title="터치 / 조이스틱 조작 모드 전환">👆 터치</button>
           <span id="playHeaderMode" class="pm-mode-pill">🏆 마라톤</span>
-          <span id="playVerTag" class="pm-ver-chip">v1.9.0</span>
+          <span id="playVerTag" class="pm-ver-chip">v2.0.0</span>
         </div>
       </header>
 
@@ -1676,7 +1966,7 @@
 
           <!-- Pause / GameOver Modal inside Playfield -->
           <div id="stageModal">
-            <div id="smBadge" class="sm-badge">PAUSED · v1.9.0</div>
+            <div id="smBadge" class="sm-badge">PAUSED · v2.0.0</div>
             <h2 id="smTitle" class="sm-title">일시정지</h2>
             <p id="smSub" class="sm-sub">준비되면 계속해서 블록을 쌓아보세요.</p>
             <div id="smSummary" class="sm-grid hidden">
@@ -1747,7 +2037,7 @@
         </aside>
       </div>
 
-      <!-- BOTTOM BOARD-ALIGNED STADIUM / PILL HARD DROP BUTTON -->
+      <!-- TOUCH MODE: BOTTOM BOARD-ALIGNED STADIUM / PILL HARD DROP BUTTON (v1.9.0 UI 그대로 유지) -->
       <div id="bottomActionDeck" class="bottom-action-deck">
         <div id="deckBoardSlot" class="deck-board-slot">
           <button id="padDrop" class="mech-pad mech-drop" type="button" aria-label="하드드롭">
@@ -1760,6 +2050,33 @@
           </button>
         </div>
       </div>
+
+      <!-- JOYSTICK MODE: 4-WAY DIRECTIONAL PAD (방향키) + ROTATE (회전) + HARD DROP (드롭) -->
+      <div id="joystickDeck" class="joystick-deck" aria-label="조이스틱 컨트롤러">
+        <div class="joy-console">
+          <div class="dpad-cross" role="group" aria-label="방향키">
+            <button id="joyUp" class="dpad-key k-up" type="button" aria-label="위 (회전)">▲</button>
+            <button id="joyLeft" class="dpad-key k-left" type="button" aria-label="왼쪽 이동">◀</button>
+            <div class="dpad-pivot" aria-hidden="true"></div>
+            <button id="joyRight" class="dpad-key k-right" type="button" aria-label="오른쪽 이동">▶</button>
+            <button id="joyDown" class="dpad-key k-down" type="button" aria-label="아래 (소프트드롭)">▼</button>
+          </div>
+          <div class="joy-actions" role="group" aria-label="회전 및 드롭 버튼">
+            <button id="joyRotate" class="joy-act-btn joy-rot" type="button" aria-label="회전">
+              <span class="joy-ico" aria-hidden="true">↻</span>
+              <span class="joy-lbl">회전</span>
+              <span class="joy-sub">ROTATE</span>
+              <span class="pad-fx-layer" aria-hidden="true"></span>
+            </button>
+            <button id="joyDrop" class="joy-act-btn joy-drop" type="button" aria-label="하드드롭">
+              <span class="joy-ico" aria-hidden="true">⤓</span>
+              <span class="joy-lbl">하드드롭</span>
+              <span class="joy-sub">DROP</span>
+              <span class="pad-fx-layer" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -1769,7 +2086,7 @@
       <h2 id="pwaModalTitle">📲 TETRIS PRISM 앱 &amp; 업데이트</h2>
       <div class="pwa-card">
         <div class="pwa-meta">
-          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.9.0</span>
+          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v2.0.0</span>
           <span class="pwa-badge" id="pwaModeBadge">🌐 브라우저 모드</span>
         </div>
         <button class="pwa-act primary" id="btnPwaInstall">📲 홈 화면에 앱 설치</button>
@@ -1842,7 +2159,7 @@
     // =========================================================================
     // 0. APP VERSION & OTA REAL-TIME AUTO-UPDATE ENGINE (1945 호환)
     // =========================================================================
-    const APP_VERSION = '1.9.0';
+    const APP_VERSION = '2.0.0';
 
     let deferredInstallPrompt = null;
     let detectedNewVersion = null;
@@ -2917,6 +3234,7 @@
 
         this.mode = 'marathon'; // marathon | sprint | ultra | survival
         this.theme = this.loadTheme();
+        this.ctrlMode = this.loadCtrlMode(); // 'touch' | 'joystick'
         this.state = 'title'; // title | playing | paused | gameover | victory
         this.board = this.createEmptyBoard();
         this.bag = []; this.queue = [];
@@ -2955,12 +3273,14 @@
         this.rankOpen = false;
 
         this.applyTheme(this.theme);
+        this.applyCtrlMode(this.ctrlMode, false);
         this.bindUI();
         this.bindDirectTouchGestures();
         this.bindKeyboard();
         this.syncTitleStats();
         this.syncAudioButtons();
         window.addEventListener('resize', () => this.fitBoardSize());
+        window.addEventListener('blur', () => this.releaseVirtualKeys());
         this.fitBoardSize();
 
         this.lastFrameTime = performance.now();
@@ -2974,17 +3294,24 @@
         const frame = document.getElementById('boardFrame');
         const sidebar = document.getElementById('rightSidebar');
         const deck = document.getElementById('bottomActionDeck');
+        const joyDeck = document.getElementById('joystickDeck');
         if (!playScreen || !stage || !frame || !sidebar) return;
 
         const vw = window.innerWidth, vh = window.innerHeight;
         const isPhone = vw <= 520;
+        const isJoystick = this.ctrlMode === 'joystick';
         const bezel = 8; // 4px padding * 2
         const psStyle = getComputedStyle(playScreen);
         const padV = (parseFloat(psStyle.paddingTop) || 0) + (parseFloat(psStyle.paddingBottom) || 0);
         const padH = (parseFloat(psStyle.paddingLeft) || 0) + (parseFloat(psStyle.paddingRight) || 0);
         const screenGap = parseFloat(psStyle.rowGap || psStyle.gap) || (isPhone ? 8 : 8);
         const headerH = header ? (header.getBoundingClientRect().height || (isPhone ? (vh >= 820 ? 44 : 36) : vh >= 1000 ? 48 : 38)) : 0;
-        const deckH = deck ? (deck.getBoundingClientRect().height || (isPhone ? (vh >= 820 ? 104 : 82) : vh >= 1000 ? 107 : 79)) : 0;
+
+        const activeDeck = isJoystick ? joyDeck : deck;
+        const fallbackDeckH = isJoystick
+          ? (isPhone ? (vh >= 820 ? 156 : 128) : (vh >= 1000 ? 186 : 128))
+          : (isPhone ? (vh >= 820 ? 104 : 82) : (vh >= 1000 ? 107 : 79));
+        const deckH = activeDeck ? (activeDeck.getBoundingClientRect().height || fallbackDeckH) : 0;
 
         const availH = Math.max(240, vh - padV - headerH - deckH - screenGap * 2 - 2);
         const sideW = Math.round(sidebar.getBoundingClientRect().width) || (isPhone ? 86 : (vh >= 1000 ? 192 : 214));
@@ -3007,6 +3334,7 @@
         const cabinetW = Math.min(Math.floor(stageW), totalW + gap + sideW);
         if (header) header.style.width = `${cabinetW}px`;
         if (deck) deck.style.width = `${cabinetW}px`;
+        if (joyDeck) joyDeck.style.width = `${cabinetW}px`;
         const boardSlot = document.getElementById('deckBoardSlot');
         if (boardSlot) boardSlot.style.width = `${totalW}px`;
       }
@@ -3022,6 +3350,8 @@
       saveNick(n) { this.playerNick = (n || 'ACE').trim().slice(0, 10) || 'ACE'; try { localStorage.setItem('tetris_prism_nick_v1', this.playerNick); } catch {} }
       loadTheme() { try { return localStorage.getItem('tetris_prism_theme_v1') || 'prism'; } catch { return 'prism'; } }
       saveTheme(t) { try { localStorage.setItem('tetris_prism_theme_v1', t); } catch {} }
+      loadCtrlMode() { try { return localStorage.getItem('tetris_prism_ctrl_v1') === 'joystick' ? 'joystick' : 'touch'; } catch { return 'touch'; } }
+      saveCtrlMode(m) { try { localStorage.setItem('tetris_prism_ctrl_v1', m); } catch {} }
       loadBestScores() {
         try {
           const r = localStorage.getItem('tetris_prism_best_v1');
@@ -3032,6 +3362,64 @@
       saveBestScores() { try { localStorage.setItem('tetris_prism_best_v1', JSON.stringify(this.bestScores)); } catch {} }
       loadRankings() { try { const r = localStorage.getItem('tetris_prism_ranks_v1'); return r ? JSON.parse(r) : []; } catch { return []; } }
       saveRankings() { try { localStorage.setItem('tetris_prism_ranks_v1', JSON.stringify(this.rankings)); } catch {} }
+
+      releaseVirtualKeys() {
+        this.keys.left = false;
+        this.keys.right = false;
+        this.keys.down = false;
+        this.dasDir = 0;
+        this.dasTimer = 0;
+        this.arrTimer = 0;
+        this.softDropTimer = 0;
+        this.gesture.active = false;
+        document.querySelectorAll('.dpad-key.pressed, .joy-act-btn.pressed, .pad-btn.pressed').forEach(el => {
+          el.classList.remove('pressed');
+        });
+      }
+
+      applyCtrlMode(mode, notify = false) {
+        const next = mode === 'joystick' ? 'joystick' : 'touch';
+        this.ctrlMode = next;
+        this.saveCtrlMode(next);
+        this.releaseVirtualKeys();
+
+        document.body.classList.toggle('ctrl-joystick', next === 'joystick');
+        document.querySelectorAll('[data-ctrl]').forEach(btn => {
+          btn.classList.toggle('on', btn.dataset.ctrl === next);
+        });
+
+        const toggleBtn = document.getElementById('btnCtrlToggle');
+        if (toggleBtn) {
+          toggleBtn.textContent = next === 'joystick' ? '🕹️ 패드' : '👆 터치';
+          toggleBtn.title = next === 'joystick' ? '현재 조이스틱 모드 (누르면 터치 모드로 전환)' : '현재 터치 모드 (누르면 조이스틱 모드로 전환)';
+        }
+
+        const guideBar = document.getElementById('lobbyGestureBar');
+        if (guideBar) {
+          guideBar.innerHTML = next === 'joystick'
+            ? `
+              <span class="lg-item"><b>◀▶</b> 방향키 이동 (꾹 연속)</span>
+              <span class="lg-item"><b>▼</b> 방향키 소프트드롭</span>
+              <span class="lg-item"><b>↻</b> 회전 버튼 (▲ 가능)</span>
+              <span class="lg-item"><b>⤓</b> 하드드롭 버튼</span>
+            `
+            : `
+              <span class="lg-item"><b>↔️ 좌우 드래그</b> 이동</span>
+              <span class="lg-item"><b>👆 화면 탭</b> 회전</span>
+              <span class="lg-item"><b>👇 아래로 드래그</b> 소프트드롭</span>
+              <span class="lg-item"><b>⤓ 하단 버튼</b> 하드드롭</span>
+            `;
+        }
+
+        this.fitBoardSize();
+        requestAnimationFrame(() => this.fitBoardSize());
+
+        if (notify) {
+          showToast(next === 'joystick'
+            ? '🕹️ 조이스틱 모드(방향키 + 회전 + 하드드롭)로 전환했습니다!'
+            : '👆 터치 모드로 전환했습니다!');
+        }
+      }
 
       applyTheme(key) {
         if (!THEMES[key]) key = 'prism';
@@ -3192,6 +3580,7 @@
         this.wave = 1; this.garbageChargeMs = 0; this.garbageIntervalMs = 7600; this.countersDone = 0;
         this.sprintMilestone = 40;
         this.gravityAcc = 0; this.lockTimer = 0; this.lockResets = 0; this.hitStopMs = 0;
+        this.releaseVirtualKeys();
         this.fx.reset();
         this.refillQueue();
         this.spawnNextPiece();
@@ -3210,6 +3599,7 @@
 
       goToTitle() {
         this.state = 'title';
+        this.releaseVirtualKeys();
         this.sound.stopBgm();
         document.getElementById('stageModal').classList.remove('show');
         document.getElementById('playScreen').classList.remove('active');
@@ -3483,6 +3873,7 @@
 
       triggerGameOver(isVictory) {
         this.state = isVictory ? 'victory' : 'gameover';
+        this.releaseVirtualKeys();
         this.sound.stopBgm();
         if (isVictory) { this.sound.clear(4, 6, true, true, true); this.fx.addBoardFlash('#10B981', 0.4); }
         else { this.sound.gameOver(); this.fx.addShake(10); }
@@ -3512,6 +3903,7 @@
       togglePause() {
         if (this.state === 'playing') {
           this.state = 'paused';
+          this.releaseVirtualKeys();
           this.sound.stopBgm();
           this.showStageModal({
             badge: `PAUSED · v${APP_VERSION}`,
@@ -3648,7 +4040,7 @@
         };
 
         area.addEventListener('pointerdown', (e) => {
-          if (this.state !== 'playing' || e.target.closest('#stageModal')) return;
+          if (this.state !== 'playing' || this.ctrlMode === 'joystick' || e.target.closest('#stageModal')) return;
           e.preventDefault();
           area.setPointerCapture(e.pointerId);
           g.active = true; g.pointerId = e.pointerId;
@@ -3980,6 +4372,21 @@
           btn.addEventListener('click', () => { this.applyTheme(btn.dataset.theme); this.sound.sel(); });
         });
 
+        // Touch Mode <-> Joystick Mode Selector (Lobby + Play Header Live Toggle)
+        document.querySelectorAll('[data-ctrl]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            this.applyCtrlMode(btn.dataset.ctrl, false);
+            this.sound.sel();
+          });
+        });
+        const btnCtrlToggle = document.getElementById('btnCtrlToggle');
+        if (btnCtrlToggle) {
+          btnCtrlToggle.addEventListener('click', () => {
+            this.applyCtrlMode(this.ctrlMode === 'joystick' ? 'touch' : 'joystick', true);
+            this.sound.sel();
+          });
+        }
+
         document.getElementById('btnAudioTitle').addEventListener('click', () => {
           if (this.sound.sfxEnabled && !this.sound.bgmEnabled) this.sound.bgmEnabled = true;
           else if (this.sound.sfxEnabled && this.sound.bgmEnabled) { this.sound.sfxEnabled = false; this.sound.bgmEnabled = false; this.sound.stopBgm(); }
@@ -3997,7 +4404,7 @@
           else this.sound.stopBgm();
         });
 
-        // Bottom Board-Aligned Stadium/Pill Mechanical Hard Drop Button ("탁탁탁" 타격 이펙트)
+        // Touch Mode: Bottom Board-Aligned Stadium/Pill Mechanical Hard Drop Button ("탁탁탁" 타격 이펙트)
         const padDrop = document.getElementById('padDrop');
         if (padDrop) {
           const release = () => padDrop.classList.remove('pressed');
@@ -4009,6 +4416,103 @@
           padDrop.addEventListener('pointerup', release);
           padDrop.addEventListener('pointercancel', release);
           padDrop.addEventListener('pointerleave', release);
+        }
+
+        // Joystick Mode: 4-Way Cross D-Pad (DAS/ARR continuous hold) + Rotate + Hard Drop Arcade Buttons
+        const bindDpadHoriz = (id, dir) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const release = () => {
+            el.classList.remove('pressed');
+            if (dir === -1) {
+              this.keys.left = false;
+              if (this.keys.right) { this.dasDir = 1; this.dasTimer = 0; this.arrTimer = 0; }
+              else if (this.dasDir === -1) this.dasDir = 0;
+            } else {
+              this.keys.right = false;
+              if (this.keys.left) { this.dasDir = -1; this.dasTimer = 0; this.arrTimer = 0; }
+              else if (this.dasDir === 1) this.dasDir = 0;
+            }
+          };
+          el.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            el.classList.add('pressed');
+            try { el.setPointerCapture(e.pointerId); } catch {}
+            this.sound.init();
+            if (this.state !== 'playing') return;
+            if (dir === -1) this.keys.left = true; else this.keys.right = true;
+            this.dasDir = dir; this.dasTimer = 0; this.arrTimer = 0;
+            this.moveHorizontal(dir);
+            haptic(8);
+          });
+          el.addEventListener('pointerup', release);
+          el.addEventListener('pointercancel', release);
+          el.addEventListener('lostpointercapture', release);
+        };
+        bindDpadHoriz('joyLeft', -1);
+        bindDpadHoriz('joyRight', 1);
+
+        const joyDown = document.getElementById('joyDown');
+        if (joyDown) {
+          const release = () => {
+            joyDown.classList.remove('pressed');
+            this.keys.down = false;
+          };
+          joyDown.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            joyDown.classList.add('pressed');
+            try { joyDown.setPointerCapture(e.pointerId); } catch {}
+            this.sound.init();
+            if (this.state !== 'playing') return;
+            this.keys.down = true; this.softDropTimer = 0;
+            this.softDropStep();
+            haptic(6);
+          });
+          joyDown.addEventListener('pointerup', release);
+          joyDown.addEventListener('pointercancel', release);
+          joyDown.addEventListener('lostpointercapture', release);
+        }
+
+        const joyUp = document.getElementById('joyUp');
+        if (joyUp) {
+          const release = () => joyUp.classList.remove('pressed');
+          joyUp.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            joyUp.classList.add('pressed');
+            this.sound.init();
+            if (this.state !== 'playing') return;
+            this.rotate(1);
+            haptic(10);
+          });
+          joyUp.addEventListener('pointerup', release);
+          joyUp.addEventListener('pointercancel', release);
+          joyUp.addEventListener('pointerleave', release);
+        }
+
+        const joyRotate = document.getElementById('joyRotate');
+        if (joyRotate) {
+          const release = () => joyRotate.classList.remove('pressed');
+          joyRotate.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            this.triggerPadFeedback(joyRotate, e, false);
+            this.rotate(1);
+          });
+          joyRotate.addEventListener('pointerup', release);
+          joyRotate.addEventListener('pointercancel', release);
+          joyRotate.addEventListener('pointerleave', release);
+        }
+
+        const joyDrop = document.getElementById('joyDrop');
+        if (joyDrop) {
+          const release = () => joyDrop.classList.remove('pressed');
+          joyDrop.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            this.triggerPadFeedback(joyDrop, e, true);
+            this.hardDrop();
+          });
+          joyDrop.addEventListener('pointerup', release);
+          joyDrop.addEventListener('pointercancel', release);
+          joyDrop.addEventListener('pointerleave', release);
         }
 
         document.getElementById('fsBtnTitle').addEventListener('click', () => this.toggleFullscreen());
@@ -4153,14 +4657,26 @@
           if (this.state !== 'playing' || e.repeat) return;
 
           switch (e.code) {
-            case 'ArrowLeft':  this.keys.left = true; this.dasDir = -1; this.dasTimer = 0; this.arrTimer = 0; this.moveHorizontal(-1); break;
-            case 'ArrowRight': this.keys.right = true; this.dasDir = 1; this.dasTimer = 0; this.arrTimer = 0; this.moveHorizontal(1); break;
-            case 'ArrowDown':  this.keys.down = true; this.softDropTimer = 0; this.softDropStep(); break;
-            case 'ArrowUp': case 'KeyX': this.rotate(1); break;
+            case 'ArrowLeft':
+              this.keys.left = true; this.dasDir = -1; this.dasTimer = 0; this.arrTimer = 0; this.moveHorizontal(-1);
+              if (this.ctrlMode === 'joystick') document.getElementById('joyLeft')?.classList.add('pressed');
+              break;
+            case 'ArrowRight':
+              this.keys.right = true; this.dasDir = 1; this.dasTimer = 0; this.arrTimer = 0; this.moveHorizontal(1);
+              if (this.ctrlMode === 'joystick') document.getElementById('joyRight')?.classList.add('pressed');
+              break;
+            case 'ArrowDown':
+              this.keys.down = true; this.softDropTimer = 0; this.softDropStep();
+              if (this.ctrlMode === 'joystick') document.getElementById('joyDown')?.classList.add('pressed');
+              break;
+            case 'ArrowUp': case 'KeyX':
+              if (this.ctrlMode === 'joystick') this.triggerPadFeedback(document.getElementById('joyRotate'), null, false);
+              this.rotate(1);
+              break;
             case 'KeyZ': case 'ControlLeft': case 'ControlRight': this.rotate(-1); break;
             case 'KeyA': this.rotate(2); break;
             case 'Space':
-              this.triggerPadFeedback(document.getElementById('padDrop'), null, true);
+              this.triggerPadFeedback(document.getElementById(this.ctrlMode === 'joystick' ? 'joyDrop' : 'padDrop'), null, true);
               this.hardDrop();
               break;
           }
@@ -4168,13 +4684,18 @@
         window.addEventListener('keyup', (e) => {
           if (e.code === 'ArrowLeft') {
             this.keys.left = false;
+            document.getElementById('joyLeft')?.classList.remove('pressed');
             if (this.keys.right) { this.dasDir = 1; this.dasTimer = 0; this.arrTimer = 0; }
             else if (this.dasDir === -1) this.dasDir = 0;
           } else if (e.code === 'ArrowRight') {
             this.keys.right = false;
+            document.getElementById('joyRight')?.classList.remove('pressed');
             if (this.keys.left) { this.dasDir = -1; this.dasTimer = 0; this.arrTimer = 0; }
             else if (this.dasDir === 1) this.dasDir = 0;
-          } else if (e.code === 'ArrowDown') { this.keys.down = false; }
+          } else if (e.code === 'ArrowDown') {
+            this.keys.down = false;
+            document.getElementById('joyDown')?.classList.remove('pressed');
+          }
         });
       }
     }
