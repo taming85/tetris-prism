@@ -714,6 +714,25 @@
     .board-frame.mode-sprint   { --accent-glow: rgba(251, 191, 36, 0.42); }
     .board-frame.mode-ultra    { --accent-glow: rgba(244, 63, 94, 0.45); }
     .board-frame.mode-survival { --accent-glow: rgba(16, 185, 129, 0.42); }
+    .board-frame.combo-t1 {
+      background: linear-gradient(155deg, #38bdf8, #0f172a 48%, #34d399);
+      box-shadow: 0 18px 52px rgba(0,0,0,0.85), 0 0 34px rgba(56, 189, 248, 0.72), inset 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+    .board-frame.combo-t2 {
+      background: linear-gradient(155deg, #fde047, #f97316 50%, #ec4899);
+      box-shadow: 0 18px 54px rgba(0,0,0,0.85), 0 0 42px rgba(251, 191, 36, 0.85), 0 0 18px rgba(236, 72, 153, 0.65);
+    }
+    .board-frame.combo-t3 {
+      background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #fde047, #34d399);
+      background-size: 260% 260%;
+      animation: comboRainbowFrame 1.1s linear infinite;
+      box-shadow: 0 18px 56px rgba(0,0,0,0.88), 0 0 52px rgba(236, 72, 153, 0.9), 0 0 26px rgba(56, 189, 248, 0.9);
+    }
+    @keyframes comboRainbowFrame {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
     #gameCanvas {
       width: 100% !important;
@@ -881,8 +900,8 @@
     .next-well canvas { max-height: 100%; max-width: 100%; width: auto !important; height: auto !important; display: block; }
 
     /* =====================================================================
-       BOTTOM BOARD-ALIGNED STADIUM / PILL CONTROLS (ROTATE : HARD DROP ≈ 2.5 : 7)
-       Aligned strictly beneath #boardFrame (falling-blocks playfield) ONLY!
+       BOTTOM BOARD-ALIGNED STADIUM / PILL HARD DROP BUTTON
+       Centered strictly beneath #boardFrame (falling-blocks playfield) ONLY!
        True Pill Geometry + 3D Keycap Slam + Touch Ripple + Sparks ("탁탁탁")
        ===================================================================== */
     .bottom-action-deck {
@@ -896,14 +915,13 @@
     }
     .deck-board-slot {
       width: 100%;
-      display: grid;
-      grid-template-columns: 2.5fr 7fr;
-      gap: 8px;
-      align-items: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .mech-pad {
       position: relative;
-      width: 100%;
+      width: clamp(216px, 84%, 380px);
       min-width: 0;
       height: 66px;
       border-radius: 999px;
@@ -914,7 +932,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 11px;
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
@@ -927,8 +945,8 @@
       content: '';
       position: absolute;
       top: 4px;
-      left: 20px;
-      right: 20px;
+      left: 24px;
+      right: 24px;
       height: 3.5px;
       border-radius: 999px;
       background: linear-gradient(90deg, transparent, var(--pad-led, #e0f2fe) 30%, #ffffff 50%, var(--pad-led, #e0f2fe) 70%, transparent);
@@ -941,24 +959,14 @@
       content: '';
       position: absolute;
       top: 3px;
-      left: 12px;
-      right: 12px;
+      left: 14px;
+      right: 14px;
       height: 40%;
       border-radius: 999px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0));
       pointer-events: none;
     }
 
-    .mech-pad.mech-rot {
-      --pad-led: #fef08a;
-      --pad-glow: rgba(251, 191, 36, 0.85);
-      background: linear-gradient(180deg, #f59e0b 0%, #d97706 48%, #92400e 100%);
-      border-color: #fde68a;
-      box-shadow:
-        0 6px 0 #5c2606,
-        0 10px 22px rgba(245, 158, 11, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    }
     .mech-pad.mech-drop {
       --pad-led: #e0f2fe;
       --pad-glow: rgba(34, 211, 238, 0.85);
@@ -976,13 +984,6 @@
       transform: translateY(5px) scale(0.985);
       filter: brightness(1.28) saturate(1.18);
       border-color: #ffffff;
-    }
-    .mech-pad.mech-rot:active,
-    .mech-pad.mech-rot.pressed {
-      box-shadow:
-        0 1px 0 #5c2606,
-        0 0 28px rgba(253, 224, 71, 0.9),
-        inset 0 0 18px rgba(255, 255, 255, 0.44);
     }
     .mech-pad.mech-drop:active,
     .mech-pad.mech-drop.pressed {
@@ -1382,34 +1383,25 @@
       .hud-gauge-bar { height: 5px; }
       .dock-well { padding: 2px; border-radius: 6px; }
       .bottom-action-deck { padding-bottom: 6px; }
-      .deck-board-slot { gap: 7px; }
-      .mech-pad { height: 64px; border-radius: 999px; gap: 9px; }
-      .mech-pad.mech-rot { flex-direction: column; gap: 1px; }
-      .mech-pad.mech-rot .pad-ico { font-size: 23px; }
-      .mech-pad.mech-rot .pad-main { font-size: 11px; letter-spacing: 0.02em; }
-      .mech-pad.mech-rot .pad-sub { display: none; }
-      .pad-ico { font-size: 25px; }
-      .pad-main { font-size: 16px; }
+      .mech-pad { width: clamp(220px, 84%, 280px); height: 64px; border-radius: 999px; gap: 10px; }
+      .pad-ico { font-size: 26px; }
+      .pad-main { font-size: 16.5px; }
       .pad-sub { font-size: 8.5px; }
     }
 
     @media (max-width: 520px) and (min-height: 820px) {
       .play-marquee-bar { height: 44px; }
-      .mech-pad { height: 70px; }
-      .mech-pad.mech-rot .pad-ico { font-size: 25px; }
-      .mech-pad.mech-rot .pad-main { font-size: 11.5px; }
-      .pad-ico { font-size: 27px; }
-      .pad-main { font-size: 17px; }
+      .mech-pad { width: clamp(232px, 86%, 286px); height: 70px; }
+      .pad-ico { font-size: 28px; }
+      .pad-main { font-size: 17.5px; }
     }
 
     @media (max-width: 520px) and (max-height: 790px) {
       #playScreen { gap: 6px; padding-bottom: max(5px, env(safe-area-inset-bottom, 0px)); }
       .play-marquee-bar { height: 36px; }
       .mech-pad { height: 58px; }
-      .mech-pad.mech-rot .pad-ico { font-size: 21px; }
-      .mech-pad.mech-rot .pad-main { font-size: 10.5px; }
-      .pad-ico { font-size: 22px; }
-      .pad-main { font-size: 14.5px; }
+      .pad-ico { font-size: 23px; }
+      .pad-main { font-size: 15px; }
     }
 
     /* Galaxy Tab S8 / S8+ Portrait (800x1280 / 876x1400) */
@@ -1435,11 +1427,7 @@
       .sc-cell .k { font-size: 9.5px; }
       .sc-cell .v { font-size: 14px; }
       .bottom-action-deck { padding-bottom: 7px; }
-      .deck-board-slot { gap: 10px; }
-      .mech-pad { height: 74px; border-radius: 999px; gap: 12px; }
-      .mech-pad.mech-rot { gap: 8px; }
-      .mech-pad.mech-rot .pad-ico { font-size: 26px; }
-      .mech-pad.mech-rot .pad-main { font-size: 16px; }
+      .mech-pad { width: clamp(300px, 72%, 410px); height: 74px; border-radius: 999px; gap: 14px; }
       .pad-ico { font-size: 31px; }
       .pad-main { font-size: 19.5px; }
       .pad-sub { font-size: 10.5px; }
@@ -1460,14 +1448,9 @@
       .side-card { padding: 7px 9px; gap: 4px; }
       .sc-val { font-size: 23px; }
       .bottom-action-deck { padding-bottom: 5px; }
-      .deck-board-slot { gap: 8px; }
-      .mech-pad { height: 56px; border-radius: 999px; gap: 8px; }
-      .mech-pad.mech-rot { flex-direction: column; gap: 0px; }
-      .mech-pad.mech-rot .pad-ico { font-size: 20px; }
-      .mech-pad.mech-rot .pad-main { font-size: 10.5px; }
-      .mech-pad.mech-rot .pad-sub { display: none; }
-      .pad-ico { font-size: 22px; }
-      .pad-main { font-size: 15px; }
+      .mech-pad { width: clamp(230px, 84%, 300px); height: 56px; border-radius: 999px; gap: 10px; }
+      .pad-ico { font-size: 23px; }
+      .pad-main { font-size: 15.5px; }
       .pad-sub { font-size: 8.5px; }
     }
   </style>
@@ -1499,7 +1482,7 @@
     <section id="titleScreen">
       <div class="title-top-bar">
         <div class="corner-stack">
-          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.7.0</button>
+          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.8.0</button>
           <button id="btnAudioTitle" class="arcade-pill" title="효과음 / 비트 설정">🔊 SFX · 🎵 OFF</button>
         </div>
 
@@ -1526,7 +1509,7 @@
           <h1 class="logo-top">TETRIS</h1>
           <div class="logo-bottom">
             <span class="logo-prism">PRISM</span>
-            <span id="titleVerTag" class="logo-ver-tag">v1.7.0</span>
+            <span id="titleVerTag" class="logo-ver-tag">v1.8.0</span>
           </div>
         </div>
 
@@ -1651,7 +1634,7 @@
       </div>
 
       <div class="title-foot">
-        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v1.7.0
+        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v1.8.0
       </div>
     </section>
 
@@ -1679,7 +1662,7 @@
         </div>
         <div class="pm-right">
           <span id="playHeaderMode" class="pm-mode-pill">🏆 마라톤</span>
-          <span id="playVerTag" class="pm-ver-chip">v1.7.0</span>
+          <span id="playVerTag" class="pm-ver-chip">v1.8.0</span>
         </div>
       </header>
 
@@ -1690,7 +1673,7 @@
 
           <!-- Pause / GameOver Modal inside Playfield -->
           <div id="stageModal">
-            <div id="smBadge" class="sm-badge">PAUSED · v1.7.0</div>
+            <div id="smBadge" class="sm-badge">PAUSED · v1.8.0</div>
             <h2 id="smTitle" class="sm-title">일시정지</h2>
             <p id="smSub" class="sm-sub">준비되면 계속해서 블록을 쌓아보세요.</p>
             <div id="smSummary" class="sm-grid hidden">
@@ -1761,17 +1744,9 @@
         </aside>
       </div>
 
-      <!-- BOTTOM BOARD-ALIGNED STADIUM / PILL CONTROLS (ROTATE : HARD DROP ≈ 2.5 : 7) -->
+      <!-- BOTTOM BOARD-ALIGNED STADIUM / PILL HARD DROP BUTTON -->
       <div id="bottomActionDeck" class="bottom-action-deck">
         <div id="deckBoardSlot" class="deck-board-slot">
-          <button id="padRotate" class="mech-pad mech-rot" type="button" aria-label="회전">
-            <span class="pad-ico" aria-hidden="true">↻</span>
-            <span class="pad-txt">
-              <span class="pad-main">회전</span>
-              <span class="pad-sub">ROTATE</span>
-            </span>
-            <span class="pad-fx-layer" aria-hidden="true"></span>
-          </button>
           <button id="padDrop" class="mech-pad mech-drop" type="button" aria-label="하드드롭">
             <span class="pad-ico" aria-hidden="true">⤓</span>
             <span class="pad-txt">
@@ -1791,7 +1766,7 @@
       <h2 id="pwaModalTitle">📲 TETRIS PRISM 앱 &amp; 업데이트</h2>
       <div class="pwa-card">
         <div class="pwa-meta">
-          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.7.0</span>
+          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.8.0</span>
           <span class="pwa-badge" id="pwaModeBadge">🌐 브라우저 모드</span>
         </div>
         <button class="pwa-act primary" id="btnPwaInstall">📲 홈 화면에 앱 설치</button>
@@ -1864,7 +1839,7 @@
     // =========================================================================
     // 0. APP VERSION & OTA REAL-TIME AUTO-UPDATE ENGINE (1945 호환)
     // =========================================================================
-    const APP_VERSION = '1.7.0';
+    const APP_VERSION = '1.8.0';
 
     let deferredInstallPrompt = null;
     let detectedNewVersion = null;
@@ -2243,6 +2218,18 @@
         if (isB2B) this.tone(root * 2, 0.24, 'sine', 0.18, root * 2.5, 0.12);
         if (isAllClear) [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this.tone(f, 0.42, 'sine', 0.2, null, 0.12 + i * 0.06));
       }
+      comboStinger(combo) {
+        if (combo < 1) return;
+        const ladder = [392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
+        const base = ladder[Math.min(ladder.length - 1, combo - 1)];
+        const chord = combo >= 5 ? [1, 1.25, 1.5, 2, 2.5] : combo >= 3 ? [1, 1.25, 1.5, 2] : [1, 1.25, 1.5];
+        chord.forEach((m, i) => {
+          this.tone(base * m, 0.26, 'triangle', 0.18, base * m * 1.03, 0.04 + i * 0.032);
+          this.tone(base * m * 2, 0.18, 'sine', 0.08, null, 0.055 + i * 0.032);
+        });
+        if (combo >= 3) this.noiseBurst(0.14, 0.2, 3600, 0.03);
+        if (combo >= 5) this.tone(82, 0.28, 'sine', 0.36, 36, 0.02);
+      }
       levelUp()  { [440, 554.37, 659.25, 880].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.18, null, i * 0.065)); }
       gameOver() { [392, 349.23, 311.13, 261.63, 196].forEach((f, i) => this.tone(f, 0.32, 'sawtooth', 0.11, f * 0.94, i * 0.09)); }
       startBgm(getLevel) {
@@ -2428,57 +2415,201 @@
         this.particles = []; this.beams = []; this.shockwaves = [];
         this.rowFlashes = []; this.lockFlashes = []; this.popups = [];
         this.touchRipples = []; this.ambientMotes = [];
+        this.lightningBolts = []; this.prismSlashes = [];
+        this.comboBanner = null;
+        this.comboLevel = 0; this.comboPulse = 0;
         this.shakeX = 0; this.shakeY = 0; this.shakePower = 0;
         this.recoilY = 0; this.recoilVel = 0;
         this.boardFlashAlpha = 0; this.boardFlashColor = '#22D3EE';
-        for (let i = 0; i < 20; i++) this.ambientMotes.push({ x: Math.random() * COLS * CELL, y: Math.random() * VISIBLE_ROWS * CELL, r: 0.8 + Math.random() * 1.8, vy: -(10 + Math.random() * 20), alpha: 0.12 + Math.random() * 0.28, phase: Math.random() * Math.PI * 2 });
+        for (let i = 0; i < 24; i++) this.ambientMotes.push({ x: Math.random() * COLS * CELL, y: Math.random() * VISIBLE_ROWS * CELL, r: 0.8 + Math.random() * 1.9, vy: -(12 + Math.random() * 24), alpha: 0.14 + Math.random() * 0.30, phase: Math.random() * Math.PI * 2 });
       }
       reset() {
-        this.particles.length = this.beams.length = this.shockwaves.length = this.rowFlashes.length = this.lockFlashes.length = this.popups.length = this.touchRipples.length = 0;
+        this.particles.length = this.beams.length = this.shockwaves.length = this.rowFlashes.length = this.lockFlashes.length = this.popups.length = this.touchRipples.length = this.lightningBolts.length = this.prismSlashes.length = 0;
+        this.comboBanner = null; this.comboLevel = 0; this.comboPulse = 0;
         this.shakeX = this.shakeY = this.shakePower = this.recoilY = this.recoilVel = this.boardFlashAlpha = 0;
       }
-      addShake(p) { this.shakePower = Math.min(14, Math.max(this.shakePower, p)); }
+      pushParticle(p) {
+        if (this.particles.length >= 280) this.particles.shift();
+        this.particles.push(p);
+      }
+      addShake(p) { this.shakePower = Math.min(18, Math.max(this.shakePower, p)); }
       addRecoil(imp) { this.recoilVel += imp; }
       addBoardFlash(color, alpha = 0.28) { this.boardFlashColor = color; this.boardFlashAlpha = Math.max(this.boardFlashAlpha, alpha); }
       addTouchRipple(x, y, color = '#67E8F9', kind = 'tap') { this.touchRipples.push({ x, y, color, kind, life: 1, r: 8 }); }
+
+      addLightningBolt(x1, y1, x2, y2, color = '#67E8F9', width = 2.6, segments = 8) {
+        const pts = [{ x: x1, y: y1 }];
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const jitter = Math.min(28, len * 0.11);
+        for (let i = 1; i < segments; i++) {
+          const t = i / segments;
+          const off = (Math.random() - 0.5) * 2 * jitter;
+          pts.push({ x: x1 + dx * t + nx * off, y: y1 + dy * t + ny * off });
+        }
+        pts.push({ x: x2, y: y2 });
+        this.lightningBolts.push({ pts, color, width, life: 1, decay: 3.6 });
+      }
+
+      addPrismSlash(y, color = '#38BDF8', angle = -0.26, thickness = 34) {
+        this.prismSlashes.push({ y, color, angle, thickness, life: 1, decay: 2.8 });
+      }
+
+      getComboStyle(combo) {
+        if (combo >= 6) return { color: '#F472B6', glow: '#38BDF8', label: 'PRISM GOD!!', rainbow: true };
+        if (combo === 5) return { color: '#EC4899', glow: '#F472B6', label: 'SUPER NOVA!!', rainbow: false };
+        if (combo === 4) return { color: '#F97316', glow: '#FDE047', label: 'BLAZING!!', rainbow: false };
+        if (combo === 3) return { color: '#FBBF24', glow: '#FEF08A', label: 'ON FIRE!!', rainbow: false };
+        if (combo === 2) return { color: '#34D399', glow: '#6EE7B7', label: 'NICE CHAIN!', rainbow: false };
+        return { color: '#38BDF8', glow: '#BAE6FD', label: 'CHAIN START!', rainbow: false };
+      }
+
+      addComboBurst(combo, cx = (COLS * CELL) / 2, cy = VISIBLE_ROWS * CELL * 0.48) {
+        if (combo < 1) { this.comboLevel = 0; return; }
+        this.comboLevel = combo;
+        this.comboPulse = 1;
+        const st = this.getComboStyle(combo);
+        const w = COLS * CELL, h = VISIBLE_ROWS * CELL;
+
+        // 1. Center-Stage Kinetic Combo Banner with rotating radial starburst halo
+        this.comboBanner = {
+          combo,
+          color: st.color,
+          glow: st.glow,
+          label: st.label,
+          rainbow: st.rainbow,
+          age: 0,
+          life: 1,
+          tilt: (combo % 2 === 0 ? 1 : -1) * Math.min(0.11, 0.04 + combo * 0.012),
+          rays: Math.min(18, 8 + combo * 2),
+        };
+
+        // 2. Escalating Concentric Shockwave Rings + Diagonal Prism Slash
+        const ringCount = combo >= 4 ? 3 : combo >= 2 ? 2 : 1;
+        for (let i = 0; i < ringCount; i++) {
+          this.shockwaves.push({
+            type: 'ring',
+            x: cx,
+            y: cy,
+            radius: 10 + i * 16,
+            maxRadius: 155 + combo * 34 + i * 48,
+            color: i === 0 ? '#FFFFFF' : (i === 1 ? st.color : st.glow),
+            life: 1,
+            decay: 2.0 + i * 0.3,
+          });
+        }
+        this.addPrismSlash(cy, st.color, combo % 2 === 0 ? -0.24 : 0.24, 24 + Math.min(34, combo * 5));
+
+        // 3. Jagged Electric Lightning Bolts on 2+ Combo
+        if (combo >= 2) {
+          const boltCount = Math.min(5, combo);
+          for (let b = 0; b < boltCount; b++) {
+            const ly1 = Math.max(30, Math.min(h - 30, cy + (Math.random() - 0.5) * 160));
+            const ly2 = Math.max(30, Math.min(h - 30, cy + (Math.random() - 0.5) * 160));
+            this.addLightningBolt(0, ly1, w, ly2, b % 2 === 0 ? st.color : st.glow, 2.4 + Math.min(2.2, combo * 0.35), 9);
+          }
+        }
+        if (combo >= 4) {
+          // Vertical edge plasma bolts
+          this.addLightningBolt(10, h, 10, 0, st.glow, 3.0, 11);
+          this.addLightningBolt(w - 10, h, w - 10, 0, st.color, 3.0, 11);
+        }
+
+        // 4. Firework 4-Point Stars & High-Speed Laser Comet Streaks
+        const burstN = Math.min(60, 18 + combo * 8);
+        const palette = st.rainbow
+          ? ['#22D3EE', '#A855F7', '#EC4899', '#FDE047', '#34D399', '#FFFFFF']
+          : ['#FFFFFF', st.color, st.glow, '#FDE047'];
+        for (let i = 0; i < burstN; i++) {
+          const ang = (Math.PI * 2 * i) / burstN + (Math.random() - 0.5) * 0.28;
+          const spd = (110 + Math.random() * (180 + combo * 28));
+          const isStar = i % 2 === 0;
+          this.pushParticle({
+            x: cx + (Math.random() - 0.5) * 26,
+            y: cy + (Math.random() - 0.5) * 20,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 45,
+            size: isStar ? (4.5 + Math.random() * 5.2) : (2.2 + Math.random() * 2.4),
+            color: palette[i % palette.length],
+            alpha: 1,
+            life: 0.45 + Math.random() * 0.42,
+            maxLife: 0.87,
+            gravity: isStar ? 220 : 140,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 10,
+            shape: isStar ? 'star' : 'streak',
+          });
+        }
+
+        this.addBoardFlash(st.color, Math.min(0.36, 0.14 + combo * 0.045));
+      }
+
       addHardDropBeam(cells, fromY, toY, color) {
         if (toY <= fromY) return;
         const minX = Math.min(...cells.map(c => c.x)), maxX = Math.max(...cells.map(c => c.x));
-        this.beams.push({ x: minX * CELL, w: (maxX - minX + 1) * CELL, top: Math.max(0, (fromY - HIDDEN_ROWS) * CELL), bottom: (toY - HIDDEN_ROWS + 1) * CELL, color, life: 1, decay: 4.8 });
+        const bx = minX * CELL, bw = (maxX - minX + 1) * CELL;
+        const top = Math.max(0, (fromY - HIDDEN_ROWS) * CELL);
+        const bot = (toY - HIDDEN_ROWS + 1) * CELL;
+        this.beams.push({ x: bx, w: bw, top, bottom: bot, color, life: 1, decay: 4.0 });
+        this.shockwaves.push({ type: 'ring', x: bx + bw * 0.5, y: bot, radius: 6, maxRadius: Math.max(46, bw * 0.72), color, life: 0.75, decay: 3.4 });
         for (const c of cells) {
           const px = (c.x + 0.5) * CELL, py = (c.y - HIDDEN_ROWS + 1) * CELL;
-          for (let i = 0; i < 4; i++) {
-            const ang = -Math.PI * (0.15 + Math.random() * 0.7), spd = 45 + Math.random() * 115;
-            this.particles.push({ x: px + (Math.random() - 0.5) * CELL * 0.7, y: py, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 20, size: 2 + Math.random() * 2.5, color: i % 2 === 0 ? '#FFFFFF' : color, alpha: 1, life: 0.34 + Math.random() * 0.2, maxLife: 0.54, gravity: 340, rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 10, shape: 'spark' });
+          for (let i = 0; i < 6; i++) {
+            const ang = -Math.PI * (0.1 + Math.random() * 0.8), spd = 65 + Math.random() * 155;
+            this.pushParticle({
+              x: px + (Math.random() - 0.5) * CELL * 0.75,
+              y: py,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 35,
+              size: i % 3 === 0 ? 3.8 : (2 + Math.random() * 2.4),
+              color: i % 2 === 0 ? '#FFFFFF' : color,
+              alpha: 1,
+              life: 0.34 + Math.random() * 0.24,
+              maxLife: 0.58,
+              gravity: 320,
+              rot: Math.random() * Math.PI,
+              vrot: (Math.random() - 0.5) * 12,
+              shape: i % 3 === 0 ? 'star' : 'streak',
+            });
           }
         }
       }
       addLockFlash(cells, color) { for (const c of cells) if (c.y >= HIDDEN_ROWS) this.lockFlashes.push({ x: c.x * CELL, y: (c.y - HIDDEN_ROWS) * CELL, color, life: 1 }); }
-      addLineClearEffects(clearedRows, snapshot, intensity = 1, isSpecial = false) {
+      addLineClearEffects(clearedRows, snapshot, intensity = 1, isSpecial = false, combo = 0) {
+        const w = COLS * CELL;
         const centerY = clearedRows.reduce((a, b) => a + b, 0) / clearedRows.length;
+        const visCenterY = (centerY - HIDDEN_ROWS + 0.5) * CELL;
         for (const row of clearedRows) {
           const visY = (row - HIDDEN_ROWS) * CELL;
-          this.rowFlashes.push({ y: visY, life: 1, color: isSpecial ? '#FEF08A' : '#FFFFFF' });
-          this.shockwaves.push({ type: 'laser', y: visY + CELL / 2, height: CELL * (isSpecial ? 1.2 : 0.78), color: isSpecial ? '#FBBF24' : '#38BDF8', life: 1 });
+          this.rowFlashes.push({ y: visY, life: 1, color: isSpecial || combo >= 3 ? '#FEF08A' : '#FFFFFF' });
+          this.shockwaves.push({ type: 'laser', y: visY + CELL / 2, height: CELL * (isSpecial ? 1.45 : combo >= 2 ? 1.15 : 0.9), color: isSpecial ? '#FBBF24' : combo >= 2 ? '#EC4899' : '#38BDF8', life: 1, decay: 3.4 });
+          if (isSpecial || clearedRows.length >= 2 || combo >= 1) {
+            this.addLightningBolt(0, visY + CELL * 0.5, w, visY + CELL * 0.5, isSpecial ? '#FDE047' : '#67E8F9', isSpecial ? 3.2 : 2.2, 10);
+          }
           for (let col = 0; col < COLS; col++) {
             const pal = PIECES[snapshot[row][col]] || PIECES.I;
             const cx = (col + 0.5) * CELL, cy = visY + CELL * 0.5;
-            for (let i = 0; i < (isSpecial ? 5 : 3); i++) {
-              const ang = Math.random() * Math.PI * 2, spd = (75 + Math.random() * 215) * (0.85 + intensity * 0.25);
-              this.particles.push({ x: cx + (Math.random() - 0.5) * CELL * 0.6, y: cy + (Math.random() - 0.5) * CELL * 0.5, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 95, size: 3.5 + Math.random() * 5, color: i === 0 ? pal.light : pal.base, alpha: 1, life: 0.48 + Math.random() * 0.36, maxLife: 0.84, gravity: 540, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 14, shape: 'shard' });
+            const shardN = isSpecial ? 6 : 4;
+            for (let i = 0; i < shardN; i++) {
+              const ang = Math.random() * Math.PI * 2, spd = (85 + Math.random() * 240) * (0.9 + intensity * 0.22);
+              this.pushParticle({ x: cx + (Math.random() - 0.5) * CELL * 0.6, y: cy + (Math.random() - 0.5) * CELL * 0.5, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 105, size: 3.8 + Math.random() * 5.2, color: i === 0 ? pal.light : pal.base, alpha: 1, life: 0.5 + Math.random() * 0.38, maxLife: 0.88, gravity: 520, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 15, shape: i === shardN - 1 ? 'star' : 'shard' });
             }
-            for (let i = 0; i < (isSpecial ? 4 : 2); i++) {
-              const ang = Math.random() * Math.PI * 2, spd = 110 + Math.random() * 260;
-              this.particles.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 60, size: 1.8 + Math.random() * 2.6, color: '#FFFFFF', alpha: 1, life: 0.35 + Math.random() * 0.3, maxLife: 0.65, gravity: 200, rot: 0, vrot: 0, shape: 'spark' });
+            for (let i = 0; i < (isSpecial ? 4 : 3); i++) {
+              const ang = Math.random() * Math.PI * 2, spd = 130 + Math.random() * 290;
+              this.pushParticle({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 70, size: 2.0 + Math.random() * 2.6, color: i === 0 ? '#FFFFFF' : pal.light, alpha: 1, life: 0.36 + Math.random() * 0.30, maxLife: 0.66, gravity: 180, rot: 0, vrot: 0, shape: 'streak' });
             }
           }
         }
+        // Always spawn a crisp shockwave ring (double ring on 2+ lines or special)
+        this.shockwaves.push({ type: 'ring', x: w / 2, y: visCenterY, radius: 14, maxRadius: isSpecial ? 310 : clearedRows.length >= 2 ? 225 : 155, color: isSpecial ? '#FBBF24' : '#22D3EE', life: 1, decay: 2.1 });
         if (clearedRows.length >= 2 || isSpecial) {
-          this.shockwaves.push({ type: 'ring', x: (COLS * CELL) / 2, y: (centerY - HIDDEN_ROWS + 0.5) * CELL, radius: 16, maxRadius: isSpecial ? 280 : 195, color: isSpecial ? '#FBBF24' : '#22D3EE', life: 1 });
+          this.shockwaves.push({ type: 'ring', x: w / 2, y: visCenterY, radius: 24, maxRadius: isSpecial ? 370 : 275, color: isSpecial ? '#FFFFFF' : '#A855F7', life: 0.9, decay: 1.8 });
+          this.addPrismSlash(visCenterY, isSpecial ? '#FDE047' : '#38BDF8', -0.22, isSpecial ? 44 : 28);
         }
       }
       addPopup(text, subtext, x, y, color = '#FFFFFF', scale = 1) {
-        this.popups.push({ text, subtext, x: Math.max(76, Math.min(COLS * CELL - 76, x)), y: Math.max(60, Math.min(VISIBLE_ROWS * CELL - 40, y)), color, scale, life: 1, age: 0 });
+        this.popups.push({ text, subtext, x: Math.max(78, Math.min(COLS * CELL - 78, x)), y: Math.max(60, Math.min(VISIBLE_ROWS * CELL - 40, y)), color, scale, life: 1, age: 0 });
       }
       update(dt, feverRatio = 0) {
         if (this.shakePower > 0.05) {
@@ -2489,18 +2620,27 @@
         const acc = -280 * this.recoilY - 18 * this.recoilVel;
         this.recoilVel += acc * dt; this.recoilY += this.recoilVel * dt;
         if (Math.abs(this.recoilY) < 0.02 && Math.abs(this.recoilVel) < 0.05) this.recoilY = this.recoilVel = 0;
-        if (this.boardFlashAlpha > 0) this.boardFlashAlpha = Math.max(0, this.boardFlashAlpha - dt * 1.4);
+        if (this.boardFlashAlpha > 0) this.boardFlashAlpha = Math.max(0, this.boardFlashAlpha - dt * 1.35);
+        if (this.comboPulse > 0) this.comboPulse = Math.max(0, this.comboPulse - dt * 2.2);
 
-        const sm = 1 + feverRatio * 2.8, t = performance.now() * 0.0012;
+        if (this.comboBanner) {
+          this.comboBanner.age += dt;
+          this.comboBanner.life -= dt * 0.78;
+          if (this.comboBanner.life <= 0) this.comboBanner = null;
+        }
+
+        const sm = 1 + feverRatio * 2.8 + Math.min(2.5, this.comboLevel * 0.45), t = performance.now() * 0.0012;
         for (const m of this.ambientMotes) {
           m.y += m.vy * sm * dt; m.x += Math.sin(m.phase + t) * 8 * dt;
           if (m.y < -10) { m.y = VISIBLE_ROWS * CELL + 8; m.x = Math.random() * COLS * CELL; }
         }
         for (let i = this.beams.length - 1; i >= 0; i--) { this.beams[i].life -= this.beams[i].decay * dt; if (this.beams[i].life <= 0) this.beams.splice(i, 1); }
         for (let i = this.lockFlashes.length - 1; i >= 0; i--) { this.lockFlashes[i].life -= dt * 4.5; if (this.lockFlashes[i].life <= 0) this.lockFlashes.splice(i, 1); }
-        for (let i = this.rowFlashes.length - 1; i >= 0; i--) { this.rowFlashes[i].life -= dt * 3.8; if (this.rowFlashes[i].life <= 0) this.rowFlashes.splice(i, 1); }
+        for (let i = this.rowFlashes.length - 1; i >= 0; i--) { this.rowFlashes[i].life -= dt * 3.4; if (this.rowFlashes[i].life <= 0) this.rowFlashes.splice(i, 1); }
+        for (let i = this.lightningBolts.length - 1; i >= 0; i--) { this.lightningBolts[i].life -= this.lightningBolts[i].decay * dt; if (this.lightningBolts[i].life <= 0) this.lightningBolts.splice(i, 1); }
+        for (let i = this.prismSlashes.length - 1; i >= 0; i--) { this.prismSlashes[i].life -= this.prismSlashes[i].decay * dt; if (this.prismSlashes[i].life <= 0) this.prismSlashes.splice(i, 1); }
         for (let i = this.shockwaves.length - 1; i >= 0; i--) {
-          const sw = this.shockwaves[i]; sw.life -= dt * (sw.type === 'ring' ? 2.4 : 4.2);
+          const sw = this.shockwaves[i]; sw.life -= dt * (sw.decay || (sw.type === 'ring' ? 2.2 : 3.8));
           if (sw.type === 'ring') sw.radius = sw.maxRadius * (1 - Math.pow(Math.max(0, sw.life), 2));
           if (sw.life <= 0) this.shockwaves.splice(i, 1);
         }
@@ -2515,7 +2655,7 @@
           p.alpha = Math.min(1, p.life / (p.maxLife * 0.65));
         }
         for (let i = this.popups.length - 1; i >= 0; i--) {
-          const pop = this.popups[i]; pop.age += dt; pop.y -= 34 * dt; pop.life -= dt * 0.92;
+          const pop = this.popups[i]; pop.age += dt; pop.y -= 36 * dt; pop.life -= dt * 0.88;
           if (pop.life <= 0) this.popups.splice(i, 1);
         }
       }
@@ -2525,11 +2665,12 @@
         bg.addColorStop(0, th.boardTop); bg.addColorStop(1, th.boardBot);
         ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
 
-        if (feverRatio > 0.02) {
-          const pulse = 0.5 + 0.5 * Math.sin(now * 0.005);
-          const fg = ctx.createRadialGradient(w * 0.5, h * 0.85, 10, w * 0.5, h * 0.7, h * 0.75);
-          const rgb = feverRatio > 0.65 ? '249, 115, 22' : feverRatio > 0.35 ? '234, 179, 8' : th.mote;
-          fg.addColorStop(0, `rgba(${rgb}, ${(0.14 + 0.16 * pulse) * feverRatio})`); fg.addColorStop(1, 'rgba(0,0,0,0)');
+        if (feverRatio > 0.02 || this.comboLevel > 0) {
+          const pulse = 0.5 + 0.5 * Math.sin(now * (0.005 + this.comboLevel * 0.002));
+          const intensity = Math.max(feverRatio, Math.min(1, this.comboLevel * 0.22));
+          const fg = ctx.createRadialGradient(w * 0.5, h * 0.82, 10, w * 0.5, h * 0.65, h * 0.78);
+          const rgb = this.comboLevel >= 5 ? '236, 72, 153' : (feverRatio > 0.65 || this.comboLevel >= 3) ? '249, 115, 22' : (feverRatio > 0.35 || this.comboLevel >= 2) ? '234, 179, 8' : th.mote;
+          fg.addColorStop(0, `rgba(${rgb}, ${(0.16 + 0.18 * pulse) * intensity})`); fg.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = fg; ctx.fillRect(0, 0, w, h);
         }
         if (dangerLevel > 0) {
@@ -2540,9 +2681,9 @@
         }
         ctx.save();
         for (const m of this.ambientMotes) {
-          const a = m.alpha * (0.55 + feverRatio * 1.4);
-          ctx.fillStyle = feverRatio > 0.6 ? `rgba(251, 191, 36, ${a})` : `rgba(${th.mote}, ${a})`;
-          ctx.beginPath(); ctx.arc(m.x, m.y, m.r * (1 + feverRatio * 0.4), 0, Math.PI * 2); ctx.fill();
+          const a = m.alpha * (0.55 + feverRatio * 1.4 + this.comboLevel * 0.25);
+          ctx.fillStyle = this.comboLevel >= 4 ? `rgba(244, 114, 182, ${a})` : (feverRatio > 0.6 || this.comboLevel >= 2) ? `rgba(251, 191, 36, ${a})` : `rgba(${th.mote}, ${a})`;
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r * (1 + feverRatio * 0.4 + Math.min(0.8, this.comboLevel * 0.15)), 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
         ctx.fillStyle = 'rgba(255, 255, 255, 0.065)';
@@ -2552,29 +2693,90 @@
         ctx.save(); ctx.globalCompositeOperation = 'lighter';
         for (const b of this.beams) {
           const g = ctx.createLinearGradient(0, b.top, 0, b.bottom);
-          g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.65, hexToRgba(b.color, 0.18 * b.life)); g.addColorStop(1, hexToRgba(b.color, 0.46 * b.life));
-          ctx.fillStyle = g; ctx.fillRect(b.x + 2, b.top, b.w - 4, b.bottom - b.top);
+          g.addColorStop(0, 'rgba(255,255,255,0)');
+          g.addColorStop(0.55, hexToRgba(b.color, 0.24 * b.life));
+          g.addColorStop(0.92, hexToRgba(b.color, 0.56 * b.life));
+          g.addColorStop(1, `rgba(255,255,255,${0.65 * b.life})`);
+          ctx.fillStyle = g; ctx.fillRect(b.x + 1, b.top, b.w - 2, b.bottom - b.top);
         }
         ctx.restore();
       }
-      drawForeground(ctx, w, h) {
+      drawForeground(ctx, w, h, now = performance.now()) {
         for (const lf of this.lockFlashes) {
-          ctx.save(); ctx.fillStyle = `rgba(255,255,255,${lf.life * 0.68})`; roundRect(ctx, lf.x + 1, lf.y + 1, CELL - 2, CELL - 2, 5); ctx.fill(); ctx.restore();
+          ctx.save(); ctx.fillStyle = `rgba(255,255,255,${lf.life * 0.72})`; roundRect(ctx, lf.x + 1, lf.y + 1, CELL - 2, CELL - 2, 5); ctx.fill(); ctx.restore();
         }
+
         ctx.save(); ctx.globalCompositeOperation = 'lighter';
+
+        // Live Combo Neon Perimeter Aura along left/right/bottom walls
+        if (this.comboLevel >= 1) {
+          const st = this.getComboStyle(this.comboLevel);
+          const auraCol = st.rainbow ? `hsl(${(now * 0.25) % 360}, 95%, 64%)` : st.color;
+          const pulse = 0.45 + 0.55 * Math.sin(now * 0.012);
+          const edgeW = 14 + Math.min(26, this.comboLevel * 4) + this.comboPulse * 14;
+          const alpha = Math.min(0.65, 0.18 + this.comboLevel * 0.08) * (0.7 + 0.3 * pulse + this.comboPulse * 0.5);
+          const lgL = ctx.createLinearGradient(0, 0, edgeW, 0);
+          lgL.addColorStop(0, st.rainbow ? auraCol : hexToRgba(st.color, alpha));
+          lgL.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.save(); if (st.rainbow) ctx.globalAlpha = alpha;
+          ctx.fillStyle = lgL; ctx.fillRect(0, 0, edgeW, h);
+          const lgR = ctx.createLinearGradient(w, 0, w - edgeW, 0);
+          lgR.addColorStop(0, st.rainbow ? auraCol : hexToRgba(st.color, alpha));
+          lgR.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = lgR; ctx.fillRect(w - edgeW, 0, edgeW, h);
+          ctx.restore();
+        }
+
+        // Diagonal Holographic Prism Slashes
+        for (const sl of this.prismSlashes) {
+          ctx.save();
+          ctx.translate(w * 0.5, sl.y);
+          ctx.rotate(sl.angle);
+          const sh = sl.thickness * sl.life;
+          const sg = ctx.createLinearGradient(0, -sh, 0, sh);
+          sg.addColorStop(0, 'rgba(255,255,255,0)');
+          sg.addColorStop(0.5, hexToRgba(sl.color, 0.65 * sl.life));
+          sg.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = sg;
+          ctx.fillRect(-w * 0.9, -sh, w * 1.8, sh * 2);
+          ctx.fillStyle = `rgba(255,255,255,${0.75 * sl.life})`;
+          ctx.fillRect(-w * 0.9, -sh * 0.14, w * 1.8, sh * 0.28);
+          ctx.restore();
+        }
+
         for (const rf of this.rowFlashes) {
           const g = ctx.createLinearGradient(0, rf.y, 0, rf.y + CELL);
-          g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, hexToRgba(rf.color, 0.88 * rf.life)); g.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.fillStyle = g; ctx.fillRect(0, rf.y - 4, w, CELL + 8);
+          g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, hexToRgba(rf.color, 0.92 * rf.life)); g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = g; ctx.fillRect(0, rf.y - 6, w, CELL + 12);
         }
         for (const sw of this.shockwaves) {
           if (sw.type === 'laser') {
-            const lh = sw.height * sw.life; ctx.fillStyle = hexToRgba(sw.color, 0.68 * sw.life); ctx.fillRect(0, sw.y - lh / 2, w, lh);
+            const lh = sw.height * sw.life;
+            ctx.fillStyle = hexToRgba(sw.color, 0.75 * sw.life); ctx.fillRect(0, sw.y - lh / 2, w, lh);
+            ctx.fillStyle = `rgba(255,255,255,${0.7 * sw.life})`; ctx.fillRect(0, sw.y - lh * 0.16, w, lh * 0.32);
           } else if (sw.type === 'ring') {
-            ctx.strokeStyle = hexToRgba(sw.color, 0.8 * sw.life); ctx.lineWidth = 3.5 * sw.life + 1;
+            ctx.strokeStyle = hexToRgba(sw.color, 0.85 * sw.life); ctx.lineWidth = 4.2 * sw.life + 1.2;
             ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2); ctx.stroke();
           }
         }
+
+        // Jagged Neon Lightning Bolts
+        for (const bolt of this.lightningBolts) {
+          if (bolt.pts.length < 2) continue;
+          ctx.save();
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(bolt.pts[0].x, bolt.pts[0].y);
+          for (let i = 1; i < bolt.pts.length; i++) ctx.lineTo(bolt.pts[i].x, bolt.pts[i].y);
+          ctx.strokeStyle = hexToRgba(bolt.color, 0.85 * bolt.life);
+          ctx.lineWidth = bolt.width * 2.8 * bolt.life;
+          ctx.stroke();
+          ctx.strokeStyle = `rgba(255,255,255,${0.95 * bolt.life})`;
+          ctx.lineWidth = Math.max(1, bolt.width * 0.8 * bolt.life);
+          ctx.stroke();
+          ctx.restore();
+        }
+
         for (const tr of this.touchRipples) {
           ctx.save(); ctx.strokeStyle = hexToRgba(tr.color, 0.72 * tr.life); ctx.lineWidth = 2.5 * tr.life;
           ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.stroke();
@@ -2583,27 +2785,110 @@
           }
           ctx.restore();
         }
+
         for (const p of this.particles) {
-          ctx.save(); ctx.globalAlpha = Math.max(0, p.alpha); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
+          ctx.save(); ctx.globalAlpha = Math.max(0, p.alpha); ctx.fillStyle = p.color;
           if (p.shape === 'shard') {
+            ctx.translate(p.x, p.y); ctx.rotate(p.rot);
             const s = p.size; ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s * 0.72, 0); ctx.lineTo(0, s * 0.85); ctx.lineTo(-s * 0.72, 0); ctx.closePath(); ctx.fill();
-          } else { ctx.beginPath(); ctx.arc(0, 0, p.size, 0, Math.PI * 2); ctx.fill(); }
+          } else if (p.shape === 'star') {
+            ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            const s = p.size, inner = s * 0.28;
+            ctx.beginPath();
+            for (let k = 0; k < 8; k++) {
+              const r = k % 2 === 0 ? s : inner;
+              const a = (k * Math.PI) / 4;
+              if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+              else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+            }
+            ctx.closePath(); ctx.fill();
+          } else if (p.shape === 'streak') {
+            const ang = Math.atan2(p.vy, p.vx);
+            const len = Math.min(24, Math.max(7, Math.hypot(p.vx, p.vy) * 0.055));
+            ctx.translate(p.x, p.y); ctx.rotate(ang);
+            ctx.strokeStyle = p.color; ctx.lineWidth = Math.max(1.4, p.size * 0.75); ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(-len, 0); ctx.lineTo(2, 0); ctx.stroke();
+          } else {
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+          }
           ctx.restore();
         }
         if (this.boardFlashAlpha > 0.005) { ctx.fillStyle = hexToRgba(this.boardFlashColor, this.boardFlashAlpha); ctx.fillRect(0, 0, w, h); }
         ctx.restore();
+
+        // CENTER-STAGE KINETIC COMBO BANNER WITH ROTATING STARBURST HALO
+        if (this.comboBanner) {
+          const cb = this.comboBanner;
+          const cx = w * 0.5, cy = h * 0.31;
+          const popScale = cb.age < 0.14
+            ? 0.35 + 1.02 * Math.sin((cb.age / 0.14) * (Math.PI * 0.65))
+            : 1.0 + Math.sin(cb.age * 16) * 0.03 * Math.max(0, 1 - cb.age * 1.2);
+          const alpha = Math.min(1, cb.life * 2.1);
+          const mainCol = cb.rainbow ? `hsl(${(now * 0.38) % 360}, 98%, 68%)` : cb.color;
+          const glowCol = cb.rainbow ? `hsl(${(now * 0.38 + 75) % 360}, 98%, 74%)` : cb.glow;
+
+          ctx.save();
+          ctx.translate(cx, cy - cb.age * 16);
+          ctx.rotate(cb.tilt * Math.max(0.25, cb.life));
+          ctx.scale(popScale, popScale);
+          ctx.globalAlpha = alpha;
+
+          // Rotating Radial Starburst Rays behind Combo Number
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.rotate(now * 0.0018);
+          const rayR = 68 + Math.min(48, cb.combo * 8);
+          for (let i = 0; i < cb.rays; i++) {
+            const a = (Math.PI * 2 * i) / cb.rays;
+            ctx.fillStyle = cb.rainbow ? mainCol : hexToRgba(cb.color, 0.24 * alpha);
+            if (cb.rainbow) ctx.globalAlpha = 0.24 * alpha;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(a - 0.08) * rayR, Math.sin(a - 0.08) * rayR);
+            ctx.lineTo(Math.cos(a + 0.08) * rayR, Math.sin(a + 0.08) * rayR);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // Glowing Combo Number + "COMBO!!"
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          const numSize = Math.min(58, 42 + cb.combo * 2.5);
+          ctx.font = `900 ${numSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+          ctx.shadowColor = glowCol; ctx.shadowBlur = 22;
+          ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(5, 10, 20, 0.94)';
+          const numTxt = `${cb.combo} COMBO${cb.combo >= 3 ? '!!' : '!'}`;
+          ctx.strokeText(numTxt, 0, -4);
+          const tg = ctx.createLinearGradient(0, -28, 0, 20);
+          tg.addColorStop(0, '#FFFFFF');
+          tg.addColorStop(0.45, glowCol);
+          tg.addColorStop(1, mainCol);
+          ctx.fillStyle = tg;
+          ctx.fillText(numTxt, 0, -4);
+
+          // Sub-tier Ribbon
+          ctx.shadowBlur = 12;
+          ctx.font = '900 13.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+          ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(5, 10, 20, 0.95)';
+          ctx.strokeText(cb.label, 0, 28);
+          ctx.fillStyle = '#FEF08A';
+          ctx.fillText(cb.label, 0, 28);
+          ctx.restore();
+        }
 
         for (const pop of this.popups) {
           ctx.save();
           const el = pop.age < 0.14 ? 0.55 + 0.65 * Math.sin((pop.age / 0.14) * (Math.PI * 0.65)) : 1.0;
           ctx.translate(pop.x, pop.y); ctx.scale(pop.scale * el, pop.scale * el);
           ctx.globalAlpha = Math.min(1, pop.life * 1.6); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.font = '900 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-          ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(7,10,16,0.92)'; ctx.strokeText(pop.text, 0, 0);
+          ctx.font = '900 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.shadowColor = pop.color; ctx.shadowBlur = 14;
+          ctx.lineWidth = 4.5; ctx.strokeStyle = 'rgba(7,10,16,0.94)'; ctx.strokeText(pop.text, 0, 0);
           ctx.fillStyle = pop.color; ctx.fillText(pop.text, 0, 0);
           if (pop.subtext) {
-            ctx.font = '800 12px ui-monospace, SFMono-Regular, Menlo, sans-serif';
-            ctx.lineWidth = 3; ctx.strokeText(pop.subtext, 0, 19); ctx.fillStyle = '#E2E8F0'; ctx.fillText(pop.subtext, 0, 19);
+            ctx.shadowBlur = 0;
+            ctx.font = '800 12.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+            ctx.lineWidth = 3.5; ctx.strokeText(pop.subtext, 0, 21); ctx.fillStyle = '#F8FAFC'; ctx.fillText(pop.subtext, 0, 21);
           }
           ctx.restore();
         }
@@ -3154,25 +3439,34 @@
           }
 
           const isSpec = cnt === 4 || tSpin !== 'none' || isAC || countered;
-          this.hitStopMs = isSpec ? 75 : cnt >= 2 ? 46 : 26;
-          this.fx.addLineClearEffects(cleared, snap, cnt + (this.combo > 0 ? 0.5 : 0), isSpec);
-          this.fx.addShake(isAC ? 13 : isSpec ? 9.5 : cnt === 3 ? 6.5 : cnt === 2 ? 4 : 2.2);
-          if (isSpec) this.fx.addBoardFlash(countered ? '#10B981' : isAC ? '#FBBF24' : tSpin !== 'none' ? '#EC4899' : '#22D3EE', isAC ? 0.42 : 0.24);
+          this.hitStopMs = isSpec || this.combo >= 3 ? 82 : cnt >= 2 || this.combo >= 1 ? 52 : 28;
+          this.fx.addLineClearEffects(cleared, snap, cnt + (this.combo > 0 ? 0.65 * this.combo : 0), isSpec, Math.max(0, this.combo));
+          this.fx.addShake(isAC ? 15 : Math.max(isSpec ? 10 : cnt === 3 ? 7 : cnt === 2 ? 4.5 : 2.6, this.combo >= 1 ? 4 + this.combo * 2.1 : 0));
+          if (isSpec) this.fx.addBoardFlash(countered ? '#10B981' : isAC ? '#FBBF24' : tSpin !== 'none' ? '#EC4899' : '#22D3EE', isAC ? 0.44 : 0.28);
+
+          if (this.combo >= 1) {
+            const centerVisY = (cleared.reduce((a, b) => a + b, 0) / cleared.length - HIDDEN_ROWS + 0.5) * CELL;
+            this.fx.addComboBurst(this.combo, ax, centerVisY);
+            this.sound.comboStinger(this.combo);
+          }
+          this.syncComboFrameAura();
 
           const subs = [`+${earned.toLocaleString()}`];
           if (countered) subs.push('COUNTER!');
           if (feverMult > 1) subs.push('FEVER x1.5');
           if (isB2B) subs.push(`B2B x${this.b2b}`);
           if (this.combo > 0) subs.push(`${this.combo} COMBO`);
-          this.fx.addPopup(isAC ? 'ALL CLEAR!!' : countered ? `${lbl} COUNTER!` : lbl, subs.join(' · '), ax, ay, isAC ? '#FDE047' : countered ? '#6EE7B7' : col, isSpec ? 1.22 : 1.0);
+          this.fx.addPopup(isAC ? 'ALL CLEAR!!' : countered ? `${lbl} COUNTER!` : lbl, subs.join(' · '), ax, ay, isAC ? '#FDE047' : countered ? '#6EE7B7' : col, isSpec || this.combo >= 2 ? 1.24 : 1.04);
           this.sound.clear(cnt, Math.max(0, this.combo), tSpin !== 'none', isB2B, isAC);
-          haptic(isSpec ? [24, 30, 36] : 16);
+          haptic(isSpec || this.combo >= 3 ? [24, 28, 38] : this.combo >= 1 ? [18, 22, 24] : 16);
 
           if (this.mode === 'sprint' && this.lines >= 40) {
             this.syncHUD(); this.triggerGameOver(true); return;
           }
         } else {
           this.combo = -1;
+          this.fx.comboLevel = 0;
+          this.syncComboFrameAura();
           if (tSpin !== 'none') {
             const p = (tSpin === 'full' ? 400 : 100) * this.level;
             this.score += p;
@@ -3534,29 +3828,39 @@
           ctx.fillRect(0, h - barH, 4, barH);
         }
 
-        this.fx.drawForeground(ctx, w, h);
+        this.fx.drawForeground(ctx, w, h, now);
 
         if (this.state === 'playing' && (this.combo > 0 || this.b2b > 0)) {
           let by = 10;
           if (this.combo > 0) {
-            const txt = `COMBO ${this.combo}x`;
-            ctx.save(); ctx.font = '800 11px ui-monospace, SFMono-Regular, Menlo, sans-serif';
-            const tw = ctx.measureText(txt).width + 16;
-            roundRect(ctx, 10, by, tw, 22, 6);
-            ctx.fillStyle = 'rgba(6,182,212,0.26)'; ctx.fill(); ctx.strokeStyle = 'rgba(103,232,249,0.65)'; ctx.lineWidth = 1; ctx.stroke();
-            ctx.fillStyle = '#67E8F9'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 18, by + 11.5); ctx.restore();
-            by += 26;
+            const st = this.fx.getComboStyle(this.combo);
+            const txt = `🔥 COMBO ${this.combo}x`;
+            ctx.save(); ctx.font = '900 12px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+            const tw = ctx.measureText(txt).width + 18;
+            roundRect(ctx, 10, by, tw, 24, 999);
+            ctx.fillStyle = hexToRgba(st.color, 0.30); ctx.fill(); ctx.strokeStyle = st.glow; ctx.lineWidth = 1.4; ctx.stroke();
+            ctx.fillStyle = '#FFFFFF'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 19, by + 12.5); ctx.restore();
+            by += 28;
           }
           if (this.b2b > 0) {
-            const txt = `B2B x${this.b2b}`;
-            ctx.save(); ctx.font = '800 11px ui-monospace, SFMono-Regular, Menlo, sans-serif';
-            const tw = ctx.measureText(txt).width + 16;
-            roundRect(ctx, 10, by, tw, 22, 6);
-            ctx.fillStyle = 'rgba(245,158,11,0.26)'; ctx.fill(); ctx.strokeStyle = 'rgba(253,224,71,0.65)'; ctx.lineWidth = 1; ctx.stroke();
-            ctx.fillStyle = '#FDE047'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 18, by + 11.5); ctx.restore();
+            const txt = `⚡ B2B x${this.b2b}`;
+            ctx.save(); ctx.font = '900 11.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+            const tw = ctx.measureText(txt).width + 18;
+            roundRect(ctx, 10, by, tw, 23, 999);
+            ctx.fillStyle = 'rgba(245,158,11,0.32)'; ctx.fill(); ctx.strokeStyle = 'rgba(253,224,71,0.8)'; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.fillStyle = '#FEF08A'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 19, by + 12); ctx.restore();
           }
         }
         ctx.restore();
+      }
+
+      syncComboFrameAura() {
+        const frame = document.getElementById('boardFrame');
+        if (!frame) return;
+        frame.classList.remove('combo-t1', 'combo-t2', 'combo-t3');
+        if (this.combo >= 5) frame.classList.add('combo-t3');
+        else if (this.combo >= 3) frame.classList.add('combo-t2');
+        else if (this.combo >= 1) frame.classList.add('combo-t1');
       }
 
       renderSideCanvases() {
@@ -3696,22 +4000,19 @@
           else this.sound.stopBgm();
         });
 
-        // Bottom Board-Aligned 2.5:7 Stadium/Pill Mechanical Controls ("탁탁탁" 타격 이펙트)
-        const bindMechPad = (id, isDrop, actionFn) => {
-          const btn = document.getElementById(id);
-          if (!btn) return;
-          const release = () => btn.classList.remove('pressed');
-          btn.addEventListener('pointerdown', (e) => {
+        // Bottom Board-Aligned Stadium/Pill Mechanical Hard Drop Button ("탁탁탁" 타격 이펙트)
+        const padDrop = document.getElementById('padDrop');
+        if (padDrop) {
+          const release = () => padDrop.classList.remove('pressed');
+          padDrop.addEventListener('pointerdown', (e) => {
             e.preventDefault();
-            this.triggerPadFeedback(btn, e, isDrop);
-            actionFn();
+            this.triggerPadFeedback(padDrop, e, true);
+            this.hardDrop();
           });
-          btn.addEventListener('pointerup', release);
-          btn.addEventListener('pointercancel', release);
-          btn.addEventListener('pointerleave', release);
-        };
-        bindMechPad('padRotate', false, () => this.rotate(1));
-        bindMechPad('padDrop', true, () => this.hardDrop());
+          padDrop.addEventListener('pointerup', release);
+          padDrop.addEventListener('pointercancel', release);
+          padDrop.addEventListener('pointerleave', release);
+        }
 
         document.getElementById('fsBtnTitle').addEventListener('click', () => this.toggleFullscreen());
         const syncFs = () => {
@@ -3858,18 +4159,9 @@
             case 'ArrowLeft':  this.keys.left = true; this.dasDir = -1; this.dasTimer = 0; this.arrTimer = 0; this.moveHorizontal(-1); break;
             case 'ArrowRight': this.keys.right = true; this.dasDir = 1; this.dasTimer = 0; this.arrTimer = 0; this.moveHorizontal(1); break;
             case 'ArrowDown':  this.keys.down = true; this.softDropTimer = 0; this.softDropStep(); break;
-            case 'ArrowUp': case 'KeyX':
-              this.triggerPadFeedback(document.getElementById('padRotate'), null, false);
-              this.rotate(1);
-              break;
-            case 'KeyZ': case 'ControlLeft': case 'ControlRight':
-              this.triggerPadFeedback(document.getElementById('padRotate'), null, false);
-              this.rotate(-1);
-              break;
-            case 'KeyA':
-              this.triggerPadFeedback(document.getElementById('padRotate'), null, false);
-              this.rotate(2);
-              break;
+            case 'ArrowUp': case 'KeyX': this.rotate(1); break;
+            case 'KeyZ': case 'ControlLeft': case 'ControlRight': this.rotate(-1); break;
+            case 'KeyA': this.rotate(2); break;
             case 'Space':
               this.triggerPadFeedback(document.getElementById('padDrop'), null, true);
               this.hardDrop();
