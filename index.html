@@ -911,7 +911,8 @@
       align-items: center;
       justify-content: flex-start;
       flex-shrink: 0;
-      padding-bottom: 6px; /* room for 3D mechanical keycap base */
+      padding-top: 20px;    /* generous thumb-safety buffer below playfield */
+      padding-bottom: 6px;  /* room for 3D mechanical keycap base */
     }
     .deck-board-slot {
       width: 100%;
@@ -1382,7 +1383,7 @@
       .gauge-top span:first-child { overflow: hidden; text-overflow: ellipsis; }
       .hud-gauge-bar { height: 5px; }
       .dock-well { padding: 2px; border-radius: 6px; }
-      .bottom-action-deck { padding-bottom: 6px; }
+      .bottom-action-deck { padding-top: 24px; padding-bottom: 6px; }
       .mech-pad { width: clamp(220px, 84%, 280px); height: 64px; border-radius: 999px; gap: 10px; }
       .pad-ico { font-size: 26px; }
       .pad-main { font-size: 16.5px; }
@@ -1391,6 +1392,7 @@
 
     @media (max-width: 520px) and (min-height: 820px) {
       .play-marquee-bar { height: 44px; }
+      .bottom-action-deck { padding-top: 28px; }
       .mech-pad { width: clamp(232px, 86%, 286px); height: 70px; }
       .pad-ico { font-size: 28px; }
       .pad-main { font-size: 17.5px; }
@@ -1399,6 +1401,7 @@
     @media (max-width: 520px) and (max-height: 790px) {
       #playScreen { gap: 6px; padding-bottom: max(5px, env(safe-area-inset-bottom, 0px)); }
       .play-marquee-bar { height: 36px; }
+      .bottom-action-deck { padding-top: 18px; }
       .mech-pad { height: 58px; }
       .pad-ico { font-size: 23px; }
       .pad-main { font-size: 15px; }
@@ -1426,7 +1429,7 @@
       .sc-val { font-size: 28px; }
       .sc-cell .k { font-size: 9.5px; }
       .sc-cell .v { font-size: 14px; }
-      .bottom-action-deck { padding-bottom: 7px; }
+      .bottom-action-deck { padding-top: 26px; padding-bottom: 7px; }
       .mech-pad { width: clamp(300px, 72%, 410px); height: 74px; border-radius: 999px; gap: 14px; }
       .pad-ico { font-size: 31px; }
       .pad-main { font-size: 19.5px; }
@@ -1447,7 +1450,7 @@
       .icon-orb { height: 32px; }
       .side-card { padding: 7px 9px; gap: 4px; }
       .sc-val { font-size: 23px; }
-      .bottom-action-deck { padding-bottom: 5px; }
+      .bottom-action-deck { padding-top: 18px; padding-bottom: 5px; }
       .mech-pad { width: clamp(230px, 84%, 300px); height: 56px; border-radius: 999px; gap: 10px; }
       .pad-ico { font-size: 23px; }
       .pad-main { font-size: 15.5px; }
@@ -1482,7 +1485,7 @@
     <section id="titleScreen">
       <div class="title-top-bar">
         <div class="corner-stack">
-          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.8.0</button>
+          <button id="pwaBtn" class="arcade-pill app-pill" title="앱 설치 및 자동 업데이트 확인">📲 앱 · v1.9.0</button>
           <button id="btnAudioTitle" class="arcade-pill" title="효과음 / 비트 설정">🔊 SFX · 🎵 OFF</button>
         </div>
 
@@ -1509,7 +1512,7 @@
           <h1 class="logo-top">TETRIS</h1>
           <div class="logo-bottom">
             <span class="logo-prism">PRISM</span>
-            <span id="titleVerTag" class="logo-ver-tag">v1.8.0</span>
+            <span id="titleVerTag" class="logo-ver-tag">v1.9.0</span>
           </div>
         </div>
 
@@ -1628,13 +1631,13 @@
         <div class="lobby-gesture-bar">
           <div class="lg-item">↔️ 좌우 드래그 이동</div>
           <div class="lg-item">👆 화면 탭 회전</div>
-          <div class="lg-item">👇 아래로 휙 하드드롭</div>
-          <div class="lg-item">⤓ 하단 버튼 즉시 드롭</div>
+          <div class="lg-item">👇 아래로 드래그 소프트드롭</div>
+          <div class="lg-item">⤓ 하단 버튼 하드드롭</div>
         </div>
       </div>
 
       <div class="title-foot">
-        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v1.8.0
+        Galaxy S26 Ultra · Galaxy Tab S8 / S8+ 최적화 PWA · 현재 버전 v1.9.0
       </div>
     </section>
 
@@ -1662,7 +1665,7 @@
         </div>
         <div class="pm-right">
           <span id="playHeaderMode" class="pm-mode-pill">🏆 마라톤</span>
-          <span id="playVerTag" class="pm-ver-chip">v1.8.0</span>
+          <span id="playVerTag" class="pm-ver-chip">v1.9.0</span>
         </div>
       </header>
 
@@ -1673,7 +1676,7 @@
 
           <!-- Pause / GameOver Modal inside Playfield -->
           <div id="stageModal">
-            <div id="smBadge" class="sm-badge">PAUSED · v1.8.0</div>
+            <div id="smBadge" class="sm-badge">PAUSED · v1.9.0</div>
             <h2 id="smTitle" class="sm-title">일시정지</h2>
             <p id="smSub" class="sm-sub">준비되면 계속해서 블록을 쌓아보세요.</p>
             <div id="smSummary" class="sm-grid hidden">
@@ -1766,7 +1769,7 @@
       <h2 id="pwaModalTitle">📲 TETRIS PRISM 앱 &amp; 업데이트</h2>
       <div class="pwa-card">
         <div class="pwa-meta">
-          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.8.0</span>
+          <span class="pwa-badge" id="pwaVerBadge">현재 버전 v1.9.0</span>
           <span class="pwa-badge" id="pwaModeBadge">🌐 브라우저 모드</span>
         </div>
         <button class="pwa-act primary" id="btnPwaInstall">📲 홈 화면에 앱 설치</button>
@@ -1839,7 +1842,7 @@
     // =========================================================================
     // 0. APP VERSION & OTA REAL-TIME AUTO-UPDATE ENGINE (1945 호환)
     // =========================================================================
-    const APP_VERSION = '1.8.0';
+    const APP_VERSION = '1.9.0';
 
     let deferredInstallPrompt = null;
     let detectedNewVersion = null;
@@ -2981,7 +2984,7 @@
         const padH = (parseFloat(psStyle.paddingLeft) || 0) + (parseFloat(psStyle.paddingRight) || 0);
         const screenGap = parseFloat(psStyle.rowGap || psStyle.gap) || (isPhone ? 8 : 8);
         const headerH = header ? (header.getBoundingClientRect().height || (isPhone ? (vh >= 820 ? 44 : 36) : vh >= 1000 ? 48 : 38)) : 0;
-        const deckH = deck ? (deck.getBoundingClientRect().height || (isPhone ? (vh >= 820 ? 76 : 64) : vh >= 1000 ? 81 : 61)) : 0;
+        const deckH = deck ? (deck.getBoundingClientRect().height || (isPhone ? (vh >= 820 ? 104 : 82) : vh >= 1000 ? 107 : 79)) : 0;
 
         const availH = Math.max(240, vh - padV - headerH - deckH - screenGap * 2 - 2);
         const sideW = Math.round(sidebar.getBoundingClientRect().width) || (isPhone ? 86 : (vh >= 1000 ? 192 : 214));
@@ -3666,10 +3669,8 @@
           while (g.accumX >= stepX)  { g.accumX -= stepX; this.moveHorizontal(1);  g.movedHoriz = true; }
           while (g.accumX <= -stepX) { g.accumX += stepX; this.moveHorizontal(-1); g.movedHoriz = true; }
 
-          const elapsed = performance.now() - g.startTime;
-          if (g.accumY >= stepY && (elapsed > 140 || g.movedVert)) {
-            while (g.accumY >= stepY) { g.accumY -= stepY; this.softDropStep(); g.movedVert = true; }
-          }
+          // Playfield downward drag: pure smooth Soft Drop ONLY (Hard Drop is exclusively on bottom button!)
+          while (g.accumY >= stepY) { g.accumY -= stepY; this.softDropStep(); g.movedVert = true; }
         });
 
         const endGesture = (e) => {
@@ -3680,10 +3681,6 @@
           const elapsed = Math.max(1, performance.now() - g.startTime);
           const pos = toCanvas(e.clientX, e.clientY);
 
-          if (totalDy > 46 && Math.abs(totalDy) > Math.abs(totalDx) * 1.25 && (totalDy / elapsed > 0.42 || (elapsed < 230 && totalDy > 58))) {
-            this.fx.addTouchRipple(pos.x, pos.y, '#38BDF8', 'drop');
-            this.hardDrop(); return;
-          }
           if (!g.movedHoriz && !g.movedVert && Math.hypot(totalDx, totalDy) < 22 && elapsed < 320) {
             this.fx.addTouchRipple(pos.x, pos.y, '#67E8F9', 'tap');
             this.rotate(1);
